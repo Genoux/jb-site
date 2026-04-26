@@ -1,0 +1,212 @@
+# Projets — John Barry (@Genoux)
+
+- id: navak-dashboard
+  year: 2022
+  tags: [vue.js, websocket, hardware, dmx, mqtt, real-time]
+  title:
+    fr: Navak Dashboard
+    en: Navak Dashboard
+  description:
+    fr: Tableau de bord temps réel pour une installation artistique interactive pilotée par des capteurs de fréquence cardiaque.
+    en: Real-time control dashboard for an interactive art installation driven by heartbeat sensors.
+  detail:
+    fr: |
+      Navak est une installation artistique interactive développée comme projet
+      de fin de baccalauréat en médias interactifs à l'UQAM (Montréal). Les
+      participants posent les mains sur des capteurs BPM Bluetooth — chaque
+      personne se voit attribuer une lanterne physique qui s'illumine au rythme
+      de son propre battement de cœur.
+
+      Ce tableau de bord surveille et contrôle l'ensemble du système en temps
+      réel : état et couleur des lanternes, stations de scan BPM, fixtures
+      d'éclairage DMX, détection de présence et infrastructure serveur. La
+      communication passe par WebSocket, MQTT et Art-Net.
+
+      Présenté dans le cadre d'une déambulation interactive à Laval, Québec.
+    en: |
+      Navak is an interactive artistic installation developed as a final
+      bachelor's project in interactive media at UQAM (Montréal). Participants
+      place their hands on Bluetooth BPM sensors — each person is assigned a
+      physical lantern that illuminates to the rhythm of their own heartbeat.
+
+      This dashboard monitors and controls the full system in real time: lantern
+      states and colours, BPM scan stations, DMX lighting fixtures, presence
+      detection, and server infrastructure. Communication runs over WebSocket,
+      MQTT, and Art-Net.
+
+      Presented as part of an interactive walkthrough in Laval, Québec.
+  url: https://actualites.uqam.ca/2022/une-deambulation-interactive-laval/
+  github: https://github.com/Genoux/navak-dashboard
+  images:
+    - /projects/navak-dashboard/01.png
+    - /projects/navak-dashboard/02.png
+    - /projects/navak-dashboard/03.png
+
+- id: aram-draft-pick
+  year: 2025
+  tags: [next.js, socket.io, supabase, zustand, real-time, esports]
+  title:
+    fr: ARAM Draft Pick
+    en: ARAM Draft Pick
+  description:
+    fr: Outil de draft pick/ban en direct pour les parties compétitives ARAM de League of Legends.
+    en: A live pick/ban draft tool for competitive League of Legends ARAM matches.
+  detail:
+    fr: |
+      ADP transforme les parties ARAM en une expérience de draft structurée.
+      Deux équipes se connectent à une salle partagée et alternent les picks
+      et bans de champions en temps réel, avec des minuteries par phase
+      appliquées côté serveur.
+
+      Construit avec Next.js 14 en frontend, Node.js + Socket.IO en backend,
+      et Supabase pour la persistance des salles. Les données des champions
+      sont récupérées en direct depuis l'API Riot Games. Déployé sur Vercel
+      (frontend) et Fly.io (backend).
+
+      Utilisé par Tournoi HAQ lors des saisons compétitives.
+    en: |
+      ADP turns casual ARAM games into a structured draft experience. Two teams
+      connect to a shared room and take turns picking and banning champions in
+      real time, with per-phase countdown timers enforced server-side.
+
+      Built with Next.js 14 on the frontend, Node.js + Socket.IO on the
+      backend, and Supabase for room persistence. Champion data is pulled live
+      from the Riot Games API. Deployed on Vercel (frontend) and Fly.io
+      (backend).
+
+      Used by Tournoi HAQ during competitive seasons.
+  url: https://haq-draft.vercel.app
+  github: https://github.com/Genoux/adp-frontend
+  images:
+    - https://raw.githubusercontent.com/Genoux/adp-frontend/main/public/room.png
+    - https://raw.githubusercontent.com/Genoux/adp-frontend/main/public/planning.png
+    - https://raw.githubusercontent.com/Genoux/adp-frontend/main/public/pick.png
+
+- id: lowping
+  year: 2024
+  tags: [next.js, framer-motion, tanstack-query, typescript]
+  title:
+    fr: Lowping
+    en: Lowping
+  description:
+    fr: Plateforme de tournois esports pour découvrir, s'inscrire et participer à des événements.
+    en: An esports tournament platform for discovering, registering, and competing in events.
+  detail:
+    fr: |
+      Lowping est une plateforme Next.js conçue pour simplifier la gestion des
+      tournois esports. Les joueurs peuvent parcourir les tournois à venir et
+      passés, s'inscrire aux événements et compléter un processus de paiement —
+      le tout avec une interface responsive et animée.
+
+      Construit avec Next.js App Router, Framer Motion pour les transitions de
+      pages et les animations de listes, et TanStack Query pour l'état serveur.
+      TypeScript partout. Mobile-first avec une navigation rétractable.
+
+      Projet de démonstration illustrant l'architecture de composants et les
+      patterns de développement full-stack.
+    en: |
+      Lowping is a Next.js platform built to streamline esports tournament
+      management. Players can browse upcoming and past tournaments, register
+      for events, and complete a checkout flow — all with a responsive,
+      animated interface.
+
+      Built with Next.js App Router, Framer Motion for page transitions and
+      list animations, and TanStack Query for server state. TypeScript
+      throughout. Mobile-first with a collapsible nav.
+
+      A demo project showcasing component architecture and full-stack web
+      development patterns.
+  url: https://lowping-website.vercel.app
+  github: https://github.com/Genoux/lowping-website
+  images:
+    - https://raw.githubusercontent.com/Genoux/lowping-website/main/public/lowping.png
+    - https://raw.githubusercontent.com/Genoux/lowping-website/main/public/banner-hero.png
+
+- id: strof-i23
+  year: 2019
+  tags: [javascript, interactive, museum, multiplayer, parks-canada]
+  title:
+    fr: STROF i23
+    en: STROF i23
+  description:
+    fr: Jeu d'exploration historique multijoueur pour Parcs Canada — Fort Lévis, Québec.
+    en: Multiplayer historical exploration game for Parks Canada — Fort Lévis, Québec.
+  detail:
+    fr: |
+      STROF i23 est une expérience interactive multijoueur développée chez
+      Simbioz pour Parcs Canada au Fort Lévis (Lévis, Québec). Les participants
+      aident une intelligence artificielle à reconstituer sa mémoire en
+      explorant l'histoire des trois forts de Lévis à travers des défis, des
+      plans historiques, des images d'archives, des rapports et des dessins.
+
+      L'installation fonctionne comme un jeu multijoueur en temps réel où
+      plusieurs visiteurs collaborent simultanément, chacun naviguant dans
+      différentes couches historiques du fort. Développé en JavaScript pour
+      un environnement de kiosque muséal.
+
+      Réalisé lors de mon passage chez Simbioz, un studio montréalais spécialisé
+      dans les installations interactives pour le secteur muséal et culturel.
+    en: |
+      STROF i23 is an interactive multiplayer experience developed at Simbioz
+      for Parks Canada's Fort Lévis in Lévis, Québec. Participants help an
+      artificial intelligence reconstruct its memory by exploring the history
+      of the three Lévis forts through challenges, historical plans, archival
+      images, reports, and drawings.
+
+      The installation runs as a real-time multiplayer game where multiple
+      visitors collaborate simultaneously, each navigating different historical
+      layers of the fort. Built with JavaScript for an in-museum kiosk
+      environment.
+
+      Developed during my time at Simbioz, a Montréal-based interactive media
+      studio specializing in museum and cultural installations.
+  url: https://www.simbioz.com/portfolio/strof-i23/
+  images:
+    - /projects/strof-i23/01.jpg
+    - /projects/strof-i23/02.jpg
+    - /projects/strof-i23/03.jpg
+    - /projects/strof-i23/04.jpg
+
+- id: watershed-wonders
+  year: 2019
+  tags: [unity, c#, interactive, museum, aquarium]
+  title:
+    fr: Watershed Wonders
+    en: Watershed Wonders
+  description:
+    fr: Huit stations interactives pour le Centre de découverte de Muskoka — dont un aquarium virtuel de 98 pouces.
+    en: Eight interactive stations for the Muskoka Discovery Centre — including a 98″ virtual aquarium.
+  detail:
+    fr: |
+      Watershed Wonders est une exposition muséale développée chez Simbioz
+      pour le Centre de découverte de Muskoka (Ontario). Le projet comprenait
+      la création de huit stations interactives explorant les écosystèmes
+      d'eau douce et la durabilité environnementale.
+
+      La pièce maîtresse est un aquarium virtuel de 98 pouces où les visiteurs
+      interagissent avec des espèces indigènes, des jeux de simulation, des
+      cartes interactives et des modules d'exploration des habitats. Développé
+      en Unity avec C#, déployé sur du matériel kiosque dédié.
+
+      Fabrication par Expographiq, conception de l'exposition par Reich+Petch.
+      Développé chez Simbioz dans le cadre de leurs projets culturels et
+      éducatifs.
+    en: |
+      Watershed Wonders is a museum exhibit developed at Simbioz for the
+      Muskoka Discovery Centre in Ontario. The project involved building eight
+      interactive stations exploring freshwater ecosystems and environmental
+      sustainability.
+
+      The centrepiece is a 98-inch virtual aquarium where visitors can interact
+      with native species, simulation games, interactive maps, and habitat
+      exploration modules. Built in Unity with C#, deployed on dedicated kiosk
+      hardware.
+
+      Fabrication by Expographiq, exhibit design by Reich+Petch. Developed at
+      Simbioz as part of their cultural and educational sector work.
+  url: https://www.simbioz.com/portfolio/watershed-wonders-interactives/
+  images:
+    - /projects/watershed-wonders/01.jpg
+    - /projects/watershed-wonders/02.jpg
+    - /projects/watershed-wonders/03.jpg
+    - /projects/watershed-wonders/04.jpg

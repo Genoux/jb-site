@@ -1,0 +1,54 @@
+{
+  "nav": {
+    "work": "work",
+    "about": "about",
+    "contact": "contact"
+  },
+  "hero": {
+    "role": "Developer & Designer",
+    "tagline": "Building interfaces that feel inevitable.",
+    "location": "Montréal, Québec. Available for work.",
+    "cta_work": "View work",
+    "cta_contact": "Get in touch →"
+  },
+  "about": {
+    "heading": "About",
+    "bio1": "I build digital products — from interface design through to shipped code. My work spans esports tooling, interactive installations, and web platforms.",
+    "bio2": "Background in interactive media (UQAM). I care about the full stack: real-time systems, motion design, hardware integrations, and the small details that make software feel right.",
+    "bio3": "When I'm not building, I'm thinking about radio signals, broadcast infrastructure, and the aesthetics of tools.",
+    "skills_heading": "Tools & technologies",
+    "available": "Available for new projects",
+    "location": "Montréal, Québec — Remote"
+  },
+  "gallery": {
+    "heading": "Work"
+  },
+  "modal": {
+    "visit": "Visit project",
+    "source": "View source",
+    "close": "close",
+    "photos": "Photos",
+    "open_photos": "View project images",
+    "close_photos": "Close images",
+    "back_to_details": "Back to project details"
+  },
+  "contact": {
+    "heading": "Contact",
+    "blurb": "Have a project in mind? Let's talk. I respond to every message, usually within 24 hours.",
+    "cta": "Send a message",
+    "elsewhere": "Elsewhere",
+    "email_label": "Email",
+    "cv_handle": "download pdf",
+    "footer": "Montréal, Québec"
+  },
+  "not_found": {
+    "label": "Error",
+    "headline_sub": "You found a page that doesn't exist.",
+    "headline_sub2": "Impressive, in a bad way.",
+    "cmd1": "> cd /home",
+    "cmd2": "> bash: /home: no such file or directory",
+    "cmd3": "> sudo find / -name \"what-you-were-looking-for\"",
+    "cmd4": "> Permission denied.",
+    "back": "← Go home"
+  }
+}
