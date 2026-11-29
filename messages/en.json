@@ -1,54 +1,131 @@
 {
+  "metadata": {
+    "title": "John Barry — Creative technologist",
+    "description": "John Barry designs and builds software from the interface down to the hardware: desktop tools, real-time systems and interactive installations. Based in Montréal."
+  },
   "nav": {
-    "work": "work",
-    "about": "about",
-    "contact": "contact"
+    "home": "John Barry, back to top",
+    "work": "Work",
+    "about": "About",
+    "contact": "Contact",
+    "status": "Montréal, QC — open to full-time roles",
+    "resume": "CV",
+    "language": "Language"
   },
   "hero": {
-    "role": "Developer & Designer",
-    "tagline": "Building interfaces that feel inevitable.",
-    "location": "Montréal, Québec. Available for work.",
-    "cta_work": "View work",
-    "cta_contact": "Get in touch →"
+    "role": "Creative technologist / Montréal",
+    "tagline": "I design and build software from the interface down to the hardware.",
+    "cta_work": "See the work",
+    "cta_contact": "Email me"
+  },
+  "intro": {
+    "label": "About",
+    "body": "Ten years across interactive media, museum installations and real-time systems. These days I build desktop tools: I frame the product, make the architecture and design calls, and ship.",
+    "profile_label": "Profile",
+    "host": "john@montréal",
+    "profile": [
+      {
+        "key": "role",
+        "value": "Creative technologist"
+      },
+      {
+        "key": "location",
+        "value": "Montréal, QC"
+      },
+      {
+        "key": "status",
+        "value": "Open to full-time roles",
+        "signal": true
+      },
+      {
+        "key": "focus",
+        "value": "Interfaces, desktop tools, real-time systems, hardware"
+      },
+      {
+        "key": "stack",
+        "value": "Next.js, React, Vue, Tailwind, Socket.IO, MQTT, Unity"
+      },
+      {
+        "key": "hardware",
+        "value": "ESP32, DMX, Art-Net, sensors"
+      },
+      {
+        "key": "languages",
+        "value": "English, French"
+      }
+    ]
+  },
+  "work": {
+    "title": "Work",
+    "meta": "{count} projects · {from} — {to}",
+    "filter_label": "Filter projects",
+    "all": "All",
+    "categories": {
+      "tools": "Tools",
+      "web": "Web",
+      "installations": "Installations"
+    },
+    "more_title": "Everything else is on GitHub"
+  },
+  "project": {
+    "close": "Close",
+    "year": "Year",
+    "category": "Category",
+    "stack": "Stack",
+    "visit": "Visit project",
+    "source": "Source on GitHub",
+    "built_with_agents": "Built by directing AI coding agents. I set the architecture, designed the interface and reviewed every change.",
+    "image_alt": "{title}, screenshot {index}"
   },
   "about": {
-    "heading": "About",
-    "bio1": "I build digital products — from interface design through to shipped code. My work spans esports tooling, interactive installations, and web platforms.",
-    "bio2": "Background in interactive media (UQAM). I care about the full stack: real-time systems, motion design, hardware integrations, and the small details that make software feel right.",
-    "bio3": "When I'm not building, I'm thinking about radio signals, broadcast infrastructure, and the aesthetics of tools.",
-    "skills_heading": "Tools & technologies",
-    "available": "Available for new projects",
-    "location": "Montréal, Québec — Remote"
-  },
-  "gallery": {
-    "heading": "Work"
-  },
-  "modal": {
-    "visit": "Visit project",
-    "source": "View source",
-    "close": "close",
-    "photos": "Photos",
-    "open_photos": "View project images",
-    "close_photos": "Close images",
-    "back_to_details": "Back to project details"
+    "title": "About",
+    "meta": "Montréal, QC",
+    "how_label": "How I work",
+    "how_lead": "I shape the product, design the interface and build it until it ships.",
+    "how_body": "My background is interactive media: museum installations, real-time systems and hardware. Recently I build desktop tools by directing AI coding agents end to end. I frame the problem, make the architecture and design calls, and review every change. Each project says plainly how it was built.",
+    "timeline_label": "Timeline",
+    "timeline": [
+      {
+        "year": "2019",
+        "title": "Simbioz",
+        "text": "Interactive installations for Parks Canada and the Muskoka Discovery Centre."
+      },
+      {
+        "year": "2022",
+        "title": "UQAM",
+        "text": "Final bachelor's project in interactive media: Navak."
+      },
+      {
+        "year": "2024",
+        "title": "Esports tools",
+        "text": "Lowping, then ARAM Draft Pick."
+      },
+      {
+        "year": "2026",
+        "title": "Desktop tools",
+        "text": "Offhand, Overview, Squiggle, Noted, Signal and Monotub."
+      }
+    ]
   },
   "contact": {
-    "heading": "Contact",
-    "blurb": "Have a project in mind? Let's talk. I respond to every message, usually within 24 hours.",
-    "cta": "Send a message",
-    "elsewhere": "Elsewhere",
-    "email_label": "Email",
-    "cv_handle": "download pdf",
-    "footer": "Montréal, Québec"
+    "title": "Contact",
+    "meta": "Usually replies within a day",
+    "email": "Email",
+    "email_reveal": "Show address",
+    "github": "GitHub",
+    "linkedin": "LinkedIn",
+    "resume": "Résumé",
+    "resume_action": "Download PDF"
+  },
+  "footer": {
+    "copyright": "© {year} John Barry",
+    "photo": "Photo: {credit}",
+    "top": "Back to top"
   },
   "not_found": {
-    "label": "Error",
-    "headline_sub": "You found a page that doesn't exist.",
-    "headline_sub2": "Impressive, in a bad way.",
-    "cmd1": "> cd /home",
-    "cmd2": "> bash: /home: no such file or directory",
-    "cmd3": "> sudo find / -name \"what-you-were-looking-for\"",
-    "cmd4": "> Permission denied.",
-    "back": "← Go home"
+    "label": "Error 404",
+    "title": "This page doesn't exist.",
+    "command": "cd /",
+    "back": "Back to home"
   }
 }

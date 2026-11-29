@@ -5,3 +5,8 @@ export const routing = defineRouting({
   defaultLocale: "fr",
   localeDetection: false,
 });
+
+export type Locale = (typeof routing.locales)[number];
+
+export const isLocale = (value: string): value is Locale =>
+  routing.locales.includes(value as Locale);

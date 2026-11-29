@@ -1,76 +1,139 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg: #080808;
-  --color-fg: #e8e8e8;
-  --color-muted: #555555;
-  --color-accent: #d9fc5e;
-  --color-border: #1e1e1e;
-  --font-mono: var(--font-geist-mono);
-  --font-sans: var(--font-geist-sans);
+  --color-bg: #0b0b0a;
+  --color-cell: #0e0e0d;
+  --color-line: #262624;
+  --color-line-strong: #4a4a46;
+  --color-fg: #edece7;
+  --color-paper: #edece7;
+  --color-ink: #0e0e0d;
+  --color-body: #b7b6b0;
+  --color-muted: #85847e;
+  --color-signal: #ff4f1f;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-*,
-*::before,
-*::after {
-  border-radius: 0 !important;
-  box-sizing: border-box;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4rem;
+  }
+
+  body {
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-mono);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  ::selection {
+    background: var(--color-fg);
+    color: var(--color-bg);
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--color-fg);
+    outline-offset: -4px;
+  }
 }
 
-html {
-  scroll-behavior: smooth;
-}
+@layer components {
+  /* A paper panel that slides up from the bottom edge; text tokens switch to ink with it. */
+  .hover-fill {
+    background-image: linear-gradient(var(--color-paper), var(--color-paper));
+    background-repeat: no-repeat;
+    background-position: bottom;
+    background-size: 100% 0%;
+    transition:
+      background-size 160ms var(--ease-out-soft),
+      color 160ms var(--ease-out-soft);
+  }
 
-body {
-  background: #080808;
-  color: #e8e8e8;
-  font-family: var(--font-geist-mono), monospace;
-  -webkit-font-smoothing: antialiased;
-}
+  .hover-fill * {
+    transition: color 160ms var(--ease-out-soft);
+  }
 
-::selection {
-  background: #d9fc5e;
-  color: #080808;
-}
+  /*
+   * Isometric survey lattice, the same projection Overview draws its world on. The dim copy
+   * fades out toward the cell edges; a brighter copy is revealed around the pointer, using
+   * --spot-x/--spot-y written by LatticeSpotlight.
+   */
+  .texture-lattice {
+    isolation: isolate;
+    --lattice-vignette: radial-gradient(ellipse 70% 75% at 50% 50%, black 25%, transparent 100%);
+  }
 
-::-webkit-scrollbar {
-  width: 4px;
-  height: 4px;
-}
+  .texture-lattice::before,
+  .texture-lattice::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-size: 256px 128px;
+    pointer-events: none;
+  }
 
-::-webkit-scrollbar-track {
-  background: #080808;
-}
+  .texture-lattice::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='128'%3E%3Cg fill='none' stroke-width='1'%3E%3Cpath d='M-32 -336L-672 -16M0 -320L-640 0M32 -304L-608 16M96 -272L-544 48M128 -256L-512 64M160 -240L-480 80M224 -208L-416 112M256 -192L-384 128M288 -176L-352 144M352 -144L-288 176M384 -128L-256 192M416 -112L-224 208M480 -80L-160 240M512 -64L-128 256M544 -48L-96 272M608 -16L-32 304M640 0L0 320M672 16L32 336M32 -336L672 -16M0 -320L640 0M-32 -304L608 16M-96 -272L544 48M-128 -256L512 64M-160 -240L480 80M-224 -208L416 112M-256 -192L384 128M-288 -176L352 144M-352 -144L288 176M-384 -128L256 192M-416 -112L224 208M-480 -80L160 240M-512 -64L128 256M-544 -48L96 272M-608 -16L32 304M-640 0L0 320M-672 16L-32 336' stroke='rgba(233,233,235,0.04)'/%3E%3Cpath d='M-64 -352L-704 -32M64 -288L-576 32M192 -224L-448 96M320 -160L-320 160M448 -96L-192 224M576 -32L-64 288M704 32L64 352M64 -352L704 -32M-64 -288L576 32M-192 -224L448 96M-320 -160L320 160M-448 -96L192 224M-576 -32L64 288M-704 32L-64 352' stroke='rgba(233,233,235,0.09)'/%3E%3Cpath d='M-3 0h7M0 -3v7M125 64h7M128 61v7M253 0h7M256 -3v7M-3 128h7M0 125v7M253 128h7M256 125v7' stroke='rgba(233,233,235,0.32)' shape-rendering='crispEdges'/%3E%3C/g%3E%3C/svg%3E");
+    mask-image: var(--lattice-vignette);
+  }
 
-::-webkit-scrollbar-thumb {
-  background: #2a2a2a;
-}
+  .texture-lattice::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='128'%3E%3Cg fill='none' stroke-width='1'%3E%3Cpath d='M-32 -336L-672 -16M0 -320L-640 0M32 -304L-608 16M96 -272L-544 48M128 -256L-512 64M160 -240L-480 80M224 -208L-416 112M256 -192L-384 128M288 -176L-352 144M352 -144L-288 176M384 -128L-256 192M416 -112L-224 208M480 -80L-160 240M512 -64L-128 256M544 -48L-96 272M608 -16L-32 304M640 0L0 320M672 16L32 336M32 -336L672 -16M0 -320L640 0M-32 -304L608 16M-96 -272L544 48M-128 -256L512 64M-160 -240L480 80M-224 -208L416 112M-256 -192L384 128M-288 -176L352 144M-352 -144L288 176M-384 -128L256 192M-416 -112L224 208M-480 -80L160 240M-512 -64L128 256M-544 -48L96 272M-608 -16L32 304M-640 0L0 320M-672 16L-32 336' stroke='rgba(233,233,235,0.10)'/%3E%3Cpath d='M-64 -352L-704 -32M64 -288L-576 32M192 -224L-448 96M320 -160L-320 160M448 -96L-192 224M576 -32L-64 288M704 32L64 352M64 -352L704 -32M-64 -288L576 32M-192 -224L448 96M-320 -160L320 160M-448 -96L192 224M-576 -32L64 288M-704 32L-64 352' stroke='rgba(233,233,235,0.24)'/%3E%3Cpath d='M-3 0h7M0 -3v7M125 64h7M128 61v7M253 0h7M256 -3v7M-3 128h7M0 125v7M253 128h7M256 125v7' stroke='rgba(233,233,235,0.6)' shape-rendering='crispEdges'/%3E%3C/g%3E%3C/svg%3E");
+    mask-image:
+      radial-gradient(260px circle at var(--spot-x, 50%) var(--spot-y, 50%), black, transparent 70%),
+      var(--lattice-vignette);
+    mask-composite: intersect;
+    opacity: 0;
+    transition: opacity 200ms var(--ease-out-soft);
+  }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #3a3a3a;
-}
-
-@keyframes blink {
-  0%,
-  100% {
+  .texture-lattice[data-spotlit]::before {
     opacity: 1;
   }
-  50% {
-    opacity: 0;
+
+  .film-grain {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode: soft-light;
+    opacity: 0.6;
+  }
+
+  .hover-fill:is(:focus-visible, :has(:focus-visible)) {
+    background-size: 100% 100%;
+    @apply ink-on-paper;
+  }
+
+  @media (hover: hover) {
+    .hover-fill:hover {
+      background-size: 100% 100%;
+      @apply ink-on-paper;
+    }
   }
 }
 
-.cursor-blink {
-  animation: blink 1.1s step-end infinite;
+/* Swaps the text tokens only; the background stays put so the paper fill can slide over it. */
+@utility ink-on-paper {
+  --color-fg: var(--color-ink);
+  --color-body: #3d3c38;
+  --color-muted: #6b6a64;
+  --color-line-strong: var(--color-ink);
 }
 
-@keyframes fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }
