@@ -8,7 +8,7 @@
     "work": "Travaux",
     "about": "À propos",
     "contact": "Contact",
-    "status": "Montréal, QC — ouvert aux postes à temps plein",
+    "status": "Ouvert aux postes à temps plein, Montréal",
     "resume": "CV",
     "language": "Langue"
   },
@@ -19,19 +19,8 @@
     "cta_contact": "M’écrire"
   },
   "intro": {
-    "label": "À propos",
     "body": "Dix ans entre médias interactifs, installations muséales et systèmes en temps réel. Aujourd’hui, je crée des outils de bureau : je cadre le produit, je prends les décisions d’architecture et de design, et je livre.",
-    "profile_label": "Profil",
-    "host": "john@montréal",
     "profile": [
-      {
-        "key": "rôle",
-        "value": "Technologue créatif"
-      },
-      {
-        "key": "lieu",
-        "value": "Montréal, QC"
-      },
       {
         "key": "statut",
         "value": "Ouvert aux postes à temps plein",
@@ -53,11 +42,17 @@
         "key": "langues",
         "value": "Français, anglais"
       }
-    ]
+    ],
+    "clock": {
+      "label": "Heure locale à Montréal",
+      "same_zone": "Même fuseau horaire que vous",
+      "ahead": "{hours} h d’avance sur vous",
+      "behind": "{hours} h de retard sur vous"
+    }
   },
   "work": {
     "title": "Travaux",
-    "meta": "{count} projets · {from} — {to}",
+    "meta": "{count} projets, {from}–{to}",
     "filter_label": "Filtrer les projets",
     "all": "Tous",
     "categories": {
@@ -65,7 +60,8 @@
       "web": "Web",
       "installations": "Installations"
     },
-    "more_title": "Tout le reste est sur GitHub"
+    "more_title": "Tout le reste est sur GitHub",
+    "open": "Ouvrir"
   },
   "project": {
     "close": "Fermer",

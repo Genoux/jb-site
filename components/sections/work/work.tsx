@@ -9,7 +9,7 @@ export function Work({ projects }: { projects: Project[] }) {
 
   return (
     <GridSection id="work" aria-labelledby="work-title">
-      <SectionHeader position={1} headingId="work-title" title={t("title")} meta={t("meta", { count: projects.length, from, to })} />
+      <SectionHeader headingId="work-title" title={t("title")} meta={t("meta", { count: projects.length, from, to })} />
       <ProjectBrowser projects={projects} />
     </GridSection>
   );

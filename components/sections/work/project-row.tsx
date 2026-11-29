@@ -1,41 +1,49 @@
+import { motion } from "motion/react";
 import Image from "next/image";
-import { StatusDot } from "@/components/ui";
+import { useTranslations } from "next-intl";
 import type { Project } from "@/lib/projects";
-import { formatIndex } from "@/lib/utils";
 
 type ProjectRowProps = {
   project: Project;
-  position: number;
   isPreviewed: boolean;
   onPreview: () => void;
   onOpen: () => void;
 };
 
-export function ProjectRow({ project, position, isPreviewed, onPreview, onOpen }: ProjectRowProps) {
+export function ProjectRow({ project, isPreviewed, onPreview, onOpen }: ProjectRowProps) {
+  const t = useTranslations("work");
+
   return (
-    <li className="border-b border-line">
+    <motion.li
+      layout="position"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.2 }}
+      className="border-b border-line"
+    >
       <button
         type="button"
         onClick={onOpen}
         onPointerEnter={onPreview}
         onFocus={onPreview}
-        className="hover-fill grid w-full cursor-pointer grid-cols-[4rem_4.5rem_1fr_auto] items-center gap-y-1 text-left lg:grid-cols-[4rem_1fr_auto]"
+        data-previewed={isPreviewed || undefined}
+        className="group grid w-full cursor-pointer grid-cols-[4.5rem_1fr] items-center gap-x-4 px-5 py-5 text-left transition-colors duration-200 ease-out-soft hover:bg-cell-raised focus-visible:bg-cell-raised md:px-8 lg:data-previewed:bg-cell-raised lg:grid-cols-[1fr_auto] lg:gap-x-8"
       >
-        <span className="flex items-start gap-2 self-stretch border-r border-line px-4 py-4 text-[11px] tracking-[0.1em] text-muted">
-          {formatIndex(position)}
-          {isPreviewed && <StatusDot className="mt-1" />}
-        </span>
-        <span className="relative ml-4 aspect-4/3 overflow-hidden bg-bg lg:hidden">
+        <span className="relative aspect-4/3 overflow-hidden bg-bg lg:hidden">
           <Image src={project.images[0]} alt="" fill sizes="72px" className="object-cover" />
         </span>
-        <span className="min-w-0 px-4 py-4">
-          <span className="block text-base font-medium tracking-[-0.01em]">{project.title}</span>
-          <span className="block truncate text-[13px] text-muted">{project.description}</span>
+        <span className="flex min-w-0 flex-col gap-1">
+          <span className="text-lg font-medium tracking-[-0.02em] md:text-xl">{project.title}</span>
+          <span className="truncate text-sm text-body">{project.description}</span>
         </span>
-        <span className="self-stretch border-l border-line px-4 py-4 text-[11px] tracking-[0.1em] text-muted">
-          {project.year}
+        <span className="hidden items-center gap-6 text-sm text-muted lg:flex">
+          <span className="-translate-x-2 text-fg opacity-0 transition duration-200 ease-out-soft group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100">
+            {t("open")}
+          </span>
+          <span className="tabular-nums">{project.year}</span>
         </span>
       </button>
-    </li>
+    </motion.li>
   );
 }

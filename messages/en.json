@@ -8,7 +8,7 @@
     "work": "Work",
     "about": "About",
     "contact": "Contact",
-    "status": "Montréal, QC — open to full-time roles",
+    "status": "Open to full-time roles, Montréal",
     "resume": "CV",
     "language": "Language"
   },
@@ -19,19 +19,8 @@
     "cta_contact": "Email me"
   },
   "intro": {
-    "label": "About",
     "body": "Ten years across interactive media, museum installations and real-time systems. These days I build desktop tools: I frame the product, make the architecture and design calls, and ship.",
-    "profile_label": "Profile",
-    "host": "john@montréal",
     "profile": [
-      {
-        "key": "role",
-        "value": "Creative technologist"
-      },
-      {
-        "key": "location",
-        "value": "Montréal, QC"
-      },
       {
         "key": "status",
         "value": "Open to full-time roles",
@@ -53,11 +42,17 @@
         "key": "languages",
         "value": "English, French"
       }
-    ]
+    ],
+    "clock": {
+      "label": "Local time in Montréal",
+      "same_zone": "Same time zone as you",
+      "ahead": "{hours}h ahead of you",
+      "behind": "{hours}h behind you"
+    }
   },
   "work": {
     "title": "Work",
-    "meta": "{count} projects · {from} — {to}",
+    "meta": "{count} projects, {from}–{to}",
     "filter_label": "Filter projects",
     "all": "All",
     "categories": {
@@ -65,7 +60,8 @@
       "web": "Web",
       "installations": "Installations"
     },
-    "more_title": "Everything else is on GitHub"
+    "more_title": "Everything else is on GitHub",
+    "open": "Open"
   },
   "project": {
     "close": "Close",

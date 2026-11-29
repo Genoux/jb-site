@@ -9,6 +9,8 @@ export const SOCIAL_LINKS = {
 
 export const RESUME_PATH = "/johnbarry-cv.pdf";
 
+export const HOME_TIME_ZONE = "America/Toronto";
+
 export const HERO_PHOTO_CREDIT = "Seb Reivers / Unsplash";
 
 // Split so the address never appears whole in the served HTML, which keeps it out of naive scrapers.

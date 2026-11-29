@@ -5,7 +5,8 @@ import { RESUME_PATH, SECTION_IDS } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { LocaleSwitch } from "./locale-switch";
 
-const navCellClassName = "flex h-13 items-center whitespace-nowrap px-3 text-xs uppercase tracking-[0.08em] md:px-5";
+const navCellClassName = "flex h-16 items-center whitespace-nowrap px-4 text-sm md:px-6";
+const navLinkClassName = cn(cellVariants({ span: null, hover: "raise" }), navCellClassName, "text-body hover:text-fg");
 
 export function SiteNav() {
   const t = useTranslations("nav");
@@ -17,9 +18,8 @@ export function SiteNav() {
           <a
             href="#top"
             aria-label={t("home")}
-            className={cn(cellVariants({ span: null, hover: "fill" }), navCellClassName, "col-span-6 gap-3 md:col-span-2")}
+            className={cn(navLinkClassName, "col-span-6 text-base font-medium text-fg md:col-span-3 lg:col-span-2")}
           >
-            <StatusDot />
             John Barry
           </a>
 
@@ -27,32 +27,21 @@ export function SiteNav() {
             <a
               key={sectionId}
               href={`#${sectionId}`}
-              className={cn(
-                cellVariants({ span: null, hover: "fill" }),
-                navCellClassName,
-                "hidden justify-center md:col-span-1 md:flex",
-              )}
+              className={cn(navLinkClassName, "hidden justify-center md:col-span-1 md:flex")}
             >
               {t(sectionId)}
             </a>
           ))}
 
-          <Cell span={null} className={cn(navCellClassName, "hidden truncate text-muted md:col-span-4 md:flex")}>
+          <Cell span={null} className={cn(navCellClassName, "hidden gap-3 text-body md:col-span-3 md:flex lg:col-span-4")}>
+            <StatusDot />
             <span className="truncate">{t("status")}</span>
           </Cell>
 
-          <LocaleSwitch label={t("language")} cellClassName={navCellClassName} />
+          <LocaleSwitch label={t("language")} linkClassName={navLinkClassName} />
 
-          <a
-            href={RESUME_PATH}
-            download
-            className={cn(
-              cellVariants({ span: null, hover: "fill" }),
-              navCellClassName,
-              "col-span-2 justify-center md:col-span-1",
-            )}
-          >
-            {t("resume")} ↓
+          <a href={RESUME_PATH} download className={cn(navLinkClassName, "col-span-2 justify-center md:col-span-1")}>
+            {t("resume")}
           </a>
         </GridRow>
       </nav>

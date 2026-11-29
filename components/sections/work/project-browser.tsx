@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { AnimatePresence, MotionConfig } from "motion/react";
 import { useTranslations } from "next-intl";
 import { Cell, GridRow } from "@/components/grid";
 import { countByCategory, type Project } from "@/lib/projects";
@@ -19,38 +20,43 @@ export function ProjectBrowser({ projects }: { projects: Project[] }) {
 
   const counts = { all: projects.length, ...countByCategory(projects) };
   const visibleProjects = projects.filter((project) => filter === "all" || project.category === filter);
-  const positionOf = (project: Project) => projects.indexOf(project) + 1;
   const previewedProject = visibleProjects.find((project) => project.id === previewedId) ?? visibleProjects[0];
   const openProject = projects.find((project) => project.id === openProjectId) ?? null;
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <CategoryTabs active={filter} counts={counts} onSelect={setFilter} />
 
       <GridRow>
         <Cell className="flex flex-col lg:col-span-7">
           <ol>
-            {visibleProjects.map((project) => (
-              <ProjectRow
-                key={project.id}
-                project={project}
-                position={positionOf(project)}
-                isPreviewed={project.id === previewedProject.id}
-                onPreview={() => setPreviewedId(project.id)}
-                onOpen={() => setOpenProjectId(project.id)}
-              />
-            ))}
+            <AnimatePresence initial={false} mode="popLayout">
+              {visibleProjects.map((project) => (
+                <ProjectRow
+                  key={project.id}
+                  project={project}
+                  isPreviewed={project.id === previewedProject.id}
+                  onPreview={() => setPreviewedId(project.id)}
+                  onOpen={() => setOpenProjectId(project.id)}
+                />
+              ))}
+            </AnimatePresence>
           </ol>
           <a
             href={SOCIAL_LINKS.github.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="hover-fill grid flex-1 grid-cols-[4rem_1fr] items-start"
+            className="group flex min-h-24 flex-1 items-center justify-between gap-6 px-5 py-6 transition-colors duration-200 ease-out-soft hover:bg-cell-raised md:px-8"
           >
-            <span className="self-stretch border-r border-line px-4 py-4 text-[11px] tracking-[0.1em] text-muted">↗</span>
-            <span className="px-4 py-4">
-              <span className="block text-base font-medium tracking-[-0.01em]">{t("more_title")}</span>
-              <span className="block text-[13px] text-muted">{displayUrl(SOCIAL_LINKS.github.href)}</span>
+            <span className="flex flex-col gap-1">
+              <span className="text-lg font-medium tracking-[-0.02em] md:text-xl">{t("more_title")}</span>
+              <span className="text-sm text-body">{displayUrl(SOCIAL_LINKS.github.href)}</span>
+            </span>
+            <span
+              aria-hidden="true"
+              className="flex size-12 shrink-0 items-center justify-center border border-line-strong text-lg transition-colors duration-200 ease-out-soft group-hover:border-fg"
+            >
+              ↗
             </span>
           </a>
         </Cell>
@@ -60,11 +66,7 @@ export function ProjectBrowser({ projects }: { projects: Project[] }) {
         </Cell>
       </GridRow>
 
-      <ProjectDialog
-        project={openProject}
-        position={openProject ? positionOf(openProject) : 0}
-        onClose={() => setOpenProjectId(null)}
-      />
-    </>
+      <ProjectDialog project={openProject} onClose={() => setOpenProjectId(null)} />
+    </MotionConfig>
   );
 }
