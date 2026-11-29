@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { geistMono } from "@/lib/fonts";
+import { fontVariables } from "@/lib/fonts";
 import "../globals.css";
 
 export const metadata: Metadata = {
@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function MaintenanceLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" className={geistMono.variable}>
+    <html lang="fr" className={fontVariables}>
       <body>{children}</body>
     </html>
   );

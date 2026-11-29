@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { isLocale, routing } from "@/i18n/routing";
-import { geistMono } from "@/lib/fonts";
+import { fontVariables } from "@/lib/fonts";
 import "../globals.css";
 
 export const generateStaticParams = () => routing.locales.map((locale) => ({ locale }));
@@ -20,7 +20,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   setRequestLocale(locale);
 
   return (
-    <html lang={locale} className={geistMono.variable}>
+    <html lang={locale} className={fontVariables}>
       <body>
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
       </body>

@@ -8,7 +8,7 @@ export default function NotFound() {
   const t = useTranslations("not_found");
 
   return (
-    <GridFrame className="min-h-[calc(100svh-3rem)]">
+    <GridFrame className="m-2 min-h-[calc(100svh-3rem)] sm:m-4 lg:m-6">
       <GridRow className="flex-1">
         <Cell texture="lattice" className="flex min-h-[70svh] flex-col justify-between gap-12 px-5 py-6 md:px-8">
           <MetaLabel>{t("label")}</MetaLabel>

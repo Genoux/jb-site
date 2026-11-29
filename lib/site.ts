@@ -9,9 +9,7 @@ export const SOCIAL_LINKS = {
 
 export const RESUME_PATH = "/johnbarry-cv.pdf";
 
-export const HOME_TIME_ZONE = "America/Toronto";
-
-export const HERO_PHOTO_CREDIT = "Seb Reivers / Unsplash";
+export const HERO_PHOTO_CREDIT = "Jonny Gios / Unsplash";
 
 // Split so the address never appears whole in the served HTML, which keeps it out of naive scrapers.
 const EMAIL_PARTS = ["john.olivierb", "@", "gmail.com"] as const;

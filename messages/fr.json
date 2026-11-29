@@ -8,47 +8,33 @@
     "work": "Travaux",
     "about": "À propos",
     "contact": "Contact",
-    "status": "Ouvert aux postes à temps plein, Montréal",
-    "resume": "CV",
-    "language": "Langue"
+    "resume": "Télécharger le CV",
+    "language": "Langue",
+    "location": "Montréal, QC"
   },
   "hero": {
     "role": "Technologue créatif / Montréal",
     "tagline": "Je conçois et je développe des logiciels, de l’interface jusqu’au matériel.",
     "cta_work": "Voir les travaux",
-    "cta_contact": "M’écrire"
+    "cta_contact": "Me contacter"
   },
   "intro": {
     "body": "Dix ans entre médias interactifs, installations muséales et systèmes en temps réel. Aujourd’hui, je crée des outils de bureau : je cadre le produit, je prends les décisions d’architecture et de design, et je livre.",
     "profile": [
       {
-        "key": "statut",
-        "value": "Ouvert aux postes à temps plein",
-        "signal": true
+        "key": "compétences",
+        "value": "UI/UX, React, Next.js, TypeScript, Vue, Node.js, PostgreSQL, Tailwind, Figma"
       },
       {
-        "key": "spécialités",
-        "value": "Interfaces, outils de bureau, temps réel, matériel"
-      },
-      {
-        "key": "stack",
-        "value": "Next.js, React, Vue, Tailwind, Socket.IO, MQTT, Unity"
-      },
-      {
-        "key": "matériel",
-        "value": "ESP32, DMX, Art-Net, capteurs"
+        "key": "formation",
+        "value": "Baccalauréat en médias interactifs, UQAM"
       },
       {
         "key": "langues",
         "value": "Français, anglais"
       }
     ],
-    "clock": {
-      "label": "Heure locale à Montréal",
-      "same_zone": "Même fuseau horaire que vous",
-      "ahead": "{hours} h d’avance sur vous",
-      "behind": "{hours} h de retard sur vous"
-    }
+    "profile_label": "Profil"
   },
   "work": {
     "title": "Travaux",
@@ -82,36 +68,39 @@
     "timeline_label": "Parcours",
     "timeline": [
       {
-        "year": "2019",
-        "title": "Simbioz",
-        "text": "Installations interactives pour Parcs Canada et le Centre de découverte de Muskoka."
+        "years": "2017–2018",
+        "company": "Insum",
+        "role": "Développeur WordPress",
+        "text": "Développement et maintenance de sites WordPress : mises à jour, corrections et ajustements fonctionnels."
       },
       {
-        "year": "2022",
-        "title": "UQAM",
-        "text": "Projet de fin de baccalauréat en médias interactifs : Navak."
+        "years": "2018–2019",
+        "company": "Simbioz",
+        "role": "Intégrateur multimédia",
+        "text": "Applications interactives pour musées : STROF i23 pour Parcs Canada et un aquarium interactif pour le Centre de découverte de Muskoka."
       },
       {
-        "year": "2024",
-        "title": "Outils esports",
-        "text": "Lowping, puis ARAM Draft Pick."
+        "years": "2019–2020",
+        "company": "Nanomonx",
+        "role": "Designer UI/UX",
+        "text": "Conception de l'interface enseignante de La Constellation de l'Ours, une application web éducative pour les jeunes."
       },
       {
-        "year": "2026",
-        "title": "Outils de bureau",
-        "text": "Offhand, Overview, Squiggle, Noted, Signal et Monotub."
+        "years": "2021–auj.",
+        "company": "Fieldtrip",
+        "role": "Développeur full-stack",
+        "text": "Conception et développement d'outils web internes pour l'agence, maintenance des sites et automatisations."
       }
     ]
   },
   "contact": {
     "title": "Contact",
-    "meta": "Réponse habituellement en moins d’un jour",
     "email": "Courriel",
-    "email_reveal": "Afficher l’adresse",
     "github": "GitHub",
     "linkedin": "LinkedIn",
     "resume": "CV",
-    "resume_action": "Télécharger le PDF"
+    "resume_action": "Télécharger le PDF",
+    "email_action": "Envoyer un courriel"
   },
   "footer": {
     "copyright": "© {year} John Barry",

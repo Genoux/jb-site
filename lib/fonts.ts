@@ -1,3 +1,4 @@
+import { GeistPixel } from "geist/font/pixel/variable";
 import { Geist_Mono } from "next/font/google";
 
 export const geistMono = Geist_Mono({
@@ -5,3 +6,5 @@ export const geistMono = Geist_Mono({
   subsets: ["latin"],
   weight: ["400", "500"],
 });
+
+export const fontVariables = `${geistMono.variable} ${GeistPixel.variable}`;

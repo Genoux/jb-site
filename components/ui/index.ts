@@ -1,6 +1,11 @@
+export { ArrowIcon } from "./arrow-icon";
 export { BottomBlur } from "./bottom-blur";
 export { ButtonLink, buttonClassName } from "./button-link";
-export { MaskedRise } from "./masked-rise";
 export { MetaLabel } from "./meta-label";
+export { ParallaxLayer } from "./parallax-layer";
 export { ProfileReadout, type ProfileEntry } from "./profile-readout";
+export { RiseMask } from "./rise-mask";
+export { ScrambleText } from "./scramble-text";
+export { ScrollReveal } from "./scroll-reveal";
+export { ScrollShape } from "./scroll-shape";
 export { StatusDot } from "./status-dot";

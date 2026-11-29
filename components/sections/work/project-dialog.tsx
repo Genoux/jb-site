@@ -50,7 +50,7 @@ function ProjectDetail({ project, onClose }: { project: Project; onClose: () => 
     <div className="flex flex-col gap-px">
       <GridRow className="sticky top-0 z-10 grid-cols-[1fr_auto]">
         <Cell span={null} className="flex h-16 items-center px-5 md:px-6">
-          <h2 id="project-dialog-title" className="text-xl font-medium tracking-[-0.02em]">
+          <h2 id="project-dialog-title" className="font-pixel text-3xl">
             {project.title}
           </h2>
         </Cell>

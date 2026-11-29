@@ -4,6 +4,7 @@ import { useState } from "react";
 import { AnimatePresence, MotionConfig } from "motion/react";
 import { useTranslations } from "next-intl";
 import { Cell, GridRow } from "@/components/grid";
+import { ArrowIcon, ScrollReveal } from "@/components/ui";
 import { countByCategory, type Project } from "@/lib/projects";
 import { SOCIAL_LINKS } from "@/lib/site";
 import { displayUrl } from "@/lib/utils";
@@ -48,15 +49,12 @@ export function ProjectBrowser({ projects }: { projects: Project[] }) {
             rel="noopener noreferrer"
             className="group flex min-h-24 flex-1 items-center justify-between gap-6 px-5 py-6 transition-colors duration-200 ease-out-soft hover:bg-cell-raised md:px-8"
           >
-            <span className="flex flex-col gap-1">
-              <span className="text-lg font-medium tracking-[-0.02em] md:text-xl">{t("more_title")}</span>
+            <ScrollReveal className="flex flex-col gap-1">
+              <span className="font-pixel text-2xl group-hover:[--pixel-shape:20] md:text-[1.75rem]">{t("more_title")}</span>
               <span className="text-sm text-body">{displayUrl(SOCIAL_LINKS.github.href)}</span>
-            </span>
-            <span
-              aria-hidden="true"
-              className="flex size-12 shrink-0 items-center justify-center border border-line-strong text-lg transition-colors duration-200 ease-out-soft group-hover:border-fg"
-            >
-              ↗
+            </ScrollReveal>
+            <span className="flex size-12 shrink-0 items-center justify-center border border-line-strong transition-colors duration-200 ease-out-soft group-hover:border-fg">
+              <ArrowIcon className="transition-transform duration-200 ease-out-soft group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </span>
           </a>
         </Cell>

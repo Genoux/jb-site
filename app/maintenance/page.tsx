@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 
 export default function Maintenance() {
   return (
-    <GridFrame>
+    <GridFrame className="m-2 sm:m-4 lg:m-6">
       <GridRow>
         <Cell texture="lattice" className="flex min-h-[calc(100svh-3rem)] flex-col justify-between gap-12 px-5 py-6 md:px-8">
           <MetaLabel className="flex items-center gap-3">
