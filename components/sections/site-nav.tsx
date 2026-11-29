@@ -1,50 +1,58 @@
 import { useTranslations } from "next-intl";
-import { Cell, cellVariants, GridRow } from "@/components/grid";
-import { StatusDot } from "@/components/ui";
+import { ScrambleText } from "@/components/ui";
 import { RESUME_PATH, SECTION_IDS } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { LocaleSwitch } from "./locale-switch";
+import { StickyHeader } from "./sticky-header";
 
-const navCellClassName = "flex h-16 items-center whitespace-nowrap px-4 text-sm md:px-6";
-const navLinkClassName = cn(cellVariants({ span: null, hover: "raise" }), navCellClassName, "text-body hover:text-fg");
+// Dividers are borders, not the frame's gap trick, so the translucent header blurs the page and not the line colour.
+const navItemClassName = "flex h-16 items-center whitespace-nowrap border-l border-line px-4 text-sm md:px-6";
+const navLinkClassName = cn(
+  navItemClassName,
+  "text-body transition-colors duration-200 ease-out-soft hover:bg-fg/5 hover:text-fg focus-visible:bg-fg/5",
+);
 
 export function SiteNav() {
   const t = useTranslations("nav");
 
   return (
-    <header className="sticky top-0 z-30">
-      <nav>
-        <GridRow>
+    <StickyHeader>
+      <nav className="grid grid-cols-12">
+        <a
+          href="#top"
+          aria-label={t("home")}
+          className={cn(navLinkClassName, "col-span-6 border-l-0 font-pixel text-xl text-fg hover:[--pixel-shape:20] md:col-span-3 lg:col-span-2")}
+        >
+          John Barry
+        </a>
+
+        {SECTION_IDS.map((sectionId) => (
           <a
-            href="#top"
-            aria-label={t("home")}
-            className={cn(navLinkClassName, "col-span-6 text-base font-medium text-fg md:col-span-3 lg:col-span-2")}
+            key={sectionId}
+            href={`#${sectionId}`}
+            className={cn(navLinkClassName, "hidden justify-center md:col-span-1 md:flex")}
           >
-            John Barry
+            <ScrambleText text={t(sectionId)} />
           </a>
+        ))}
 
-          {SECTION_IDS.map((sectionId) => (
-            <a
-              key={sectionId}
-              href={`#${sectionId}`}
-              className={cn(navLinkClassName, "hidden justify-center md:col-span-1 md:flex")}
-            >
-              {t(sectionId)}
-            </a>
-          ))}
+        <div className={cn(navItemClassName, "hidden text-muted md:col-span-2 md:flex lg:col-span-3")}>
+          <span className="truncate">{t("location")}</span>
+        </div>
 
-          <Cell span={null} className={cn(navCellClassName, "hidden gap-3 text-body md:col-span-3 md:flex lg:col-span-4")}>
-            <StatusDot />
-            <span className="truncate">{t("status")}</span>
-          </Cell>
+        <LocaleSwitch label={t("language")} linkClassName={navLinkClassName} />
 
-          <LocaleSwitch label={t("language")} linkClassName={navLinkClassName} />
-
-          <a href={RESUME_PATH} download className={cn(navLinkClassName, "col-span-2 justify-center md:col-span-1")}>
-            {t("resume")}
-          </a>
-        </GridRow>
+        <a
+          href={RESUME_PATH}
+          download
+          className={cn(
+            navItemClassName,
+            "col-span-2 justify-center bg-fg font-medium text-bg transition-colors duration-200 ease-out-soft hover:bg-body md:col-span-2",
+          )}
+        >
+          <ScrambleText text={t("resume")} />
+        </a>
       </nav>
-    </header>
+    </StickyHeader>
   );
 }

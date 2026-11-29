@@ -1,8 +1,8 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Cell, GridRow } from "@/components/grid";
-import { ButtonLink, MaskedRise, MetaLabel } from "@/components/ui";
-import heroPhoto from "@/public/images/hero-clouds.jpg";
+import { ButtonLink, MetaLabel, ParallaxLayer, RiseMask } from "@/components/ui";
+import heroPhoto from "@/public/images/hero-mist.jpg";
 
 export function Hero() {
   const t = useTranslations("hero");
@@ -10,46 +10,47 @@ export function Hero() {
 
   return (
     <GridRow id="top">
-      <Cell className="h-[min(520px,70svh)] overflow-hidden">
-        <Image
-          src={heroPhoto}
-          alt=""
-          fill
-          preload
-          placeholder="blur"
-          sizes="100vw"
-          className="scale-105 object-cover object-[center_40%] opacity-55 blur-[4px] saturate-[.6] contrast-[.9]"
-        />
+      <Cell className="h-[min(720px,86svh)] overflow-hidden">
+        <ParallaxLayer>
+          <Image
+            src={heroPhoto}
+            alt=""
+            fill
+            preload
+            placeholder="blur"
+            sizes="100vw"
+            className="scale-105 object-cover object-[center_45%] opacity-70 blur-[2px] saturate-[.8]"
+          />
+        </ParallaxLayer>
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-linear-to-b from-bg/25 via-bg/50 via-50% to-cell to-97%"
+          className="absolute inset-0 bg-linear-to-b from-bg/40 via-bg/30 via-40% to-cell to-97%"
         />
         <div aria-hidden="true" className="film-grain absolute inset-0" />
 
         <div className="relative z-10 flex h-full flex-col justify-between px-5 py-6 md:px-8 md:pb-10">
           <MetaLabel>
-            <MaskedRise index={0}>{t("role")}</MaskedRise>
+            <RiseMask index={0}>{t("role")}</RiseMask>
           </MetaLabel>
 
           <div className="flex flex-col gap-10">
-            <h1 className="max-w-[34ch] text-balance text-[clamp(2rem,3.4vw,3.25rem)] leading-[1.1] font-medium tracking-[-0.045em]">
+            <h1 className="max-w-[30ch] text-balance font-pixel text-[clamp(2.25rem,4vw,3.75rem)] leading-[1.05]">
               {taglineWords.map((word, wordIndex) => (
                 <span key={wordIndex}>
-                  <MaskedRise index={wordIndex + 2}>{word}</MaskedRise>{" "}
+                  <RiseMask index={wordIndex + 2}>{word}</RiseMask>{" "}
                 </span>
               ))}
             </h1>
-            <div
-              className="fade-in grid grid-cols-2 sm:flex"
-              style={{ "--rise-index": taglineWords.length + 6 } as React.CSSProperties}
-            >
-              <ButtonLink href="#work" className="min-w-0 sm:min-w-44">
-                {t("cta_work")}
-              </ButtonLink>
-              <ButtonLink href="#contact" className="-ml-px min-w-0 sm:min-w-44">
-                {t("cta_contact")}
-              </ButtonLink>
-            </div>
+            <RiseMask block index={taglineWords.length + 4}>
+              <div className="grid grid-cols-2 sm:flex">
+                <ButtonLink href="#work" className="min-w-0 sm:min-w-44">
+                  {t("cta_work")}
+                </ButtonLink>
+                <ButtonLink href="#contact" className="-ml-px min-w-0 sm:min-w-44">
+                  {t("cta_contact")}
+                </ButtonLink>
+              </div>
+            </RiseMask>
           </div>
         </div>
       </Cell>

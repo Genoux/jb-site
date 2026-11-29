@@ -18,8 +18,8 @@ export function ProjectPreview({ project }: { project: Project }) {
           <motion.div
             key={project.id}
             className="absolute inset-0"
-            initial={prefersReducedMotion ? { opacity: 0 } : { clipPath: WIPE_HIDDEN, zIndex: 1 }}
-            animate={prefersReducedMotion ? { opacity: 1 } : { clipPath: WIPE_SHOWN, zIndex: 1 }}
+            initial={prefersReducedMotion ? { opacity: 0 } : { clipPath: WIPE_HIDDEN, opacity: 1, zIndex: 1 }}
+            animate={{ clipPath: WIPE_SHOWN, opacity: 1, zIndex: 1 }}
             exit={{ opacity: 0, zIndex: 0, transition: { delay: 0.35, duration: 0 } }}
             transition={{ duration: 0.35, ease: [0.2, 0.7, 0.2, 1] }}
           >
