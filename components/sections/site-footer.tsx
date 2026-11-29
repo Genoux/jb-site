@@ -1,10 +1,9 @@
 import { useTranslations } from "next-intl";
 import { Cell, cellVariants, GridRow } from "@/components/grid";
-import { StatusDot } from "@/components/ui";
 import { HERO_PHOTO_CREDIT } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
-const footerCellClassName = "flex h-13 items-center px-5 text-[11px] uppercase tracking-[0.08em] text-muted";
+const footerCellClassName = "flex h-16 items-center px-5 text-sm text-muted md:px-6";
 
 export function SiteFooter() {
   const t = useTranslations("footer");
@@ -12,8 +11,7 @@ export function SiteFooter() {
   return (
     <footer>
       <GridRow>
-        <Cell span="third" className={cn(footerCellClassName, "gap-3")}>
-          <StatusDot />
+        <Cell span="third" className={footerCellClassName}>
           {t("copyright", { year: new Date().getFullYear() })}
         </Cell>
         <Cell span="third" className={cn(footerCellClassName, "md:justify-center")}>
@@ -22,12 +20,15 @@ export function SiteFooter() {
         <a
           href="#top"
           className={cn(
-            cellVariants({ span: "third", hover: "fill" }),
+            cellVariants({ span: "third", hover: "raise" }),
             footerCellClassName,
-            "md:col-span-12 lg:col-span-4 lg:justify-end",
+            "group justify-between text-body hover:text-fg md:col-span-12 lg:col-span-4",
           )}
         >
-          {t("top")} ↑
+          {t("top")}
+          <span aria-hidden="true" className="transition-transform duration-200 ease-out-soft group-hover:-translate-y-0.5">
+            ↑
+          </span>
         </a>
       </GridRow>
     </footer>

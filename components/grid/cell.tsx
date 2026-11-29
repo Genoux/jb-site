@@ -16,23 +16,18 @@ export const cellVariants = cva("relative min-w-0 bg-cell text-fg", {
     },
     hover: {
       none: "",
-      fill: "hover-fill",
-    },
-    selected: {
-      true: "text-fg",
-      false: "",
+      raise: "transition-colors duration-200 ease-out-soft hover:bg-cell-raised focus-visible:bg-cell-raised",
     },
   },
   defaultVariants: {
     span: "full",
     texture: "none",
     hover: "none",
-    selected: false,
   },
 });
 
 type CellProps = React.HTMLAttributes<HTMLDivElement> & VariantProps<typeof cellVariants>;
 
-export function Cell({ span, texture, hover, selected, className, ...props }: CellProps) {
-  return <div className={cn(cellVariants({ span, texture, hover, selected }), className)} {...props} />;
+export function Cell({ span, texture, hover, className, ...props }: CellProps) {
+  return <div className={cn(cellVariants({ span, texture, hover }), className)} {...props} />;
 }

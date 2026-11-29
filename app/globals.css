@@ -6,10 +6,9 @@
   --color-line: #262624;
   --color-line-strong: #4a4a46;
   --color-fg: #edece7;
-  --color-paper: #edece7;
-  --color-ink: #0e0e0d;
-  --color-body: #b7b6b0;
-  --color-muted: #85847e;
+  --color-cell-raised: #181816;
+  --color-body: #cfcec8;
+  --color-muted: #a3a29b;
   --color-signal: #ff4f1f;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
   --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -44,21 +43,6 @@
 }
 
 @layer components {
-  /* A paper panel that slides up from the bottom edge; text tokens switch to ink with it. */
-  .hover-fill {
-    background-image: linear-gradient(var(--color-paper), var(--color-paper));
-    background-repeat: no-repeat;
-    background-position: bottom;
-    background-size: 100% 0%;
-    transition:
-      background-size 160ms var(--ease-out-soft),
-      color 160ms var(--ease-out-soft);
-  }
-
-  .hover-fill * {
-    transition: color 160ms var(--ease-out-soft);
-  }
-
   /*
    * Isometric survey lattice, the same projection Overview draws its world on. The dim copy
    * fades out toward the cell edges; a brighter copy is revealed around the pointer, using
@@ -104,25 +88,62 @@
     opacity: 0.6;
   }
 
-  .hover-fill:is(:focus-visible, :has(:focus-visible)) {
-    background-size: 100% 100%;
-    @apply ink-on-paper;
-  }
+}
 
-  @media (hover: hover) {
-    .hover-fill:hover {
-      background-size: 100% 100%;
-      @apply ink-on-paper;
-    }
+/* One load sequence for the hero; --rise-index staggers each piece. */
+@keyframes rise {
+  from {
+    translate: 0 110%;
   }
 }
 
-/* Swaps the text tokens only; the background stays put so the paper fill can slide over it. */
-@utility ink-on-paper {
-  --color-fg: var(--color-ink);
-  --color-body: #3d3c38;
-  --color-muted: #6b6a64;
-  --color-line-strong: var(--color-ink);
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@utility rise-in {
+  animation: rise 800ms var(--ease-out-soft) both;
+  animation-delay: calc(var(--rise-index, 0) * 40ms + 120ms);
+}
+
+@utility fade-in {
+  animation: fade 600ms var(--ease-out-soft) both;
+  animation-delay: calc(var(--rise-index, 0) * 40ms + 120ms);
+}
+
+@layer components {
+  .project-dialog,
+  .project-dialog::backdrop {
+    opacity: 0;
+    transition:
+      opacity 220ms var(--ease-out-soft),
+      translate 280ms var(--ease-out-soft),
+      overlay 220ms allow-discrete,
+      display 220ms allow-discrete;
+  }
+
+  .project-dialog {
+    translate: 0 1.5rem;
+  }
+
+  .project-dialog[open],
+  .project-dialog[open]::backdrop {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  @starting-style {
+    .project-dialog[open],
+    .project-dialog[open]::backdrop {
+      opacity: 0;
+    }
+
+    .project-dialog[open] {
+      translate: 0 1.5rem;
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

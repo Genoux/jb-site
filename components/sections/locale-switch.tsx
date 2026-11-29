@@ -1,17 +1,16 @@
 "use client";
 
 import { useLocale } from "next-intl";
-import { cellVariants } from "@/components/grid";
 import { Link, usePathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
 
 type LocaleSwitchProps = {
   label: string;
-  cellClassName: string;
+  linkClassName: string;
 };
 
-export function LocaleSwitch({ label, cellClassName }: LocaleSwitchProps) {
+export function LocaleSwitch({ label, linkClassName }: LocaleSwitchProps) {
   const activeLocale = useLocale();
   const pathname = usePathname();
 
@@ -25,10 +24,9 @@ export function LocaleSwitch({ label, cellClassName }: LocaleSwitchProps) {
           scroll={false}
           aria-current={locale === activeLocale ? "true" : undefined}
           className={cn(
-            cellVariants({ span: null, hover: "fill" }),
-            cellClassName,
-            "col-span-2 justify-center md:col-span-1",
-            locale === activeLocale ? "text-fg" : "text-muted",
+            linkClassName,
+            "col-span-2 justify-center uppercase md:col-span-1",
+            locale === activeLocale && "text-fg underline decoration-1 underline-offset-[6px]",
           )}
         >
           {locale}

@@ -1,8 +1,8 @@
 "use client";
 
+import { motion } from "motion/react";
 import { useTranslations } from "next-intl";
 import { cellVariants, GridRow } from "@/components/grid";
-import { StatusDot } from "@/components/ui";
 import { PROJECT_CATEGORIES, type ProjectCategory } from "@/lib/projects";
 import { cn } from "@/lib/utils";
 
@@ -30,16 +30,21 @@ export function CategoryTabs({ active, counts, onSelect }: CategoryTabsProps) {
             aria-pressed={isActive}
             onClick={() => onSelect(filter)}
             className={cn(
-              cellVariants({ span: "quarterPaired", hover: isActive ? "none" : "fill", selected: isActive }),
-              "flex h-13 cursor-pointer items-center justify-between px-5 text-xs uppercase tracking-[0.08em]",
-              !isActive && "text-muted",
+              cellVariants({ span: "quarterPaired", hover: "raise" }),
+              "flex h-14 cursor-pointer items-center justify-between px-5 text-sm md:px-6",
+              isActive ? "text-fg" : "text-body hover:text-fg",
             )}
           >
-            <span className="flex items-center gap-2.5">
-              {isActive && <StatusDot />}
-              {filter === "all" ? t("all") : t(`categories.${filter}`)}
-            </span>
-            <span className="tracking-normal text-muted">{counts[filter]}</span>
+            {filter === "all" ? t("all") : t(`categories.${filter}`)}
+            <span className="tabular-nums text-muted">{counts[filter]}</span>
+            {isActive && (
+              <motion.span
+                layoutId="category-indicator"
+                aria-hidden="true"
+                className="absolute inset-x-0 bottom-0 h-0.5 bg-fg"
+                transition={{ type: "spring", stiffness: 500, damping: 40 }}
+              />
+            )}
           </button>
         );
       })}

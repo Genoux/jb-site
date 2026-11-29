@@ -4,17 +4,16 @@ import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Cell, cellVariants, GridRow } from "@/components/grid";
-import { ButtonLink, MetaLabel } from "@/components/ui";
+import { ButtonLink } from "@/components/ui";
 import type { Project } from "@/lib/projects";
-import { cn, formatIndex } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 
 type ProjectDialogProps = {
   project: Project | null;
-  position: number;
   onClose: () => void;
 };
 
-export function ProjectDialog({ project, position, onClose }: ProjectDialogProps) {
+export function ProjectDialog({ project, onClose }: ProjectDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -28,33 +27,30 @@ export function ProjectDialog({ project, position, onClose }: ProjectDialogProps
       onClose={onClose}
       onClick={(event) => event.target === dialogRef.current && dialogRef.current.close()}
       aria-labelledby="project-dialog-title"
-      className="m-auto max-h-[calc(100svh-2rem)] w-[min(1200px,calc(100vw-1rem))] overflow-y-auto border border-line bg-line p-0 text-fg backdrop:bg-bg/80 backdrop:backdrop-blur-sm"
+      className="project-dialog m-auto max-h-[calc(100svh-2rem)] w-[min(1200px,calc(100vw-1rem))] overflow-y-auto border border-line bg-line p-0 text-fg backdrop:bg-bg/80 backdrop:backdrop-blur-sm"
     >
       {project && (
-        <ProjectDetail project={project} position={position} onClose={() => dialogRef.current?.close()} />
+        <ProjectDetail project={project} onClose={() => dialogRef.current?.close()} />
       )}
     </dialog>
   );
 }
 
-function ProjectDetail({ project, position, onClose }: { project: Project; position: number; onClose: () => void }) {
+function ProjectDetail({ project, onClose }: { project: Project; onClose: () => void }) {
   const t = useTranslations("project");
   const tWork = useTranslations("work");
 
   const facts = [
     { label: t("year"), value: String(project.year) },
     { label: t("category"), value: tWork(`categories.${project.category}`) },
-    { label: t("stack"), value: project.stack.join(" · ") },
+    { label: t("stack"), value: project.stack.join(", ") },
   ];
 
   return (
     <div className="flex flex-col gap-px">
-      <GridRow className="sticky top-0 z-10 grid-cols-[3.25rem_1fr_auto]">
-        <Cell span={null} className="flex h-13 items-center px-4">
-          <MetaLabel>{formatIndex(position)}</MetaLabel>
-        </Cell>
-        <Cell span={null} className="flex h-13 items-center px-4">
-          <h2 id="project-dialog-title" className="text-base font-medium tracking-[-0.01em]">
+      <GridRow className="sticky top-0 z-10 grid-cols-[1fr_auto]">
+        <Cell span={null} className="flex h-16 items-center px-5 md:px-6">
+          <h2 id="project-dialog-title" className="text-xl font-medium tracking-[-0.02em]">
             {project.title}
           </h2>
         </Cell>
@@ -63,8 +59,8 @@ function ProjectDetail({ project, position, onClose }: { project: Project; posit
           onClick={onClose}
           autoFocus
           className={cn(
-            cellVariants({ span: null, hover: "fill" }),
-            "h-13 cursor-pointer px-5 text-xs uppercase tracking-[0.08em]",
+            cellVariants({ span: null, hover: "raise" }),
+            "h-16 cursor-pointer px-6 text-sm text-body hover:text-fg",
           )}
         >
           {t("close")} ✕
@@ -86,21 +82,21 @@ function ProjectDetail({ project, position, onClose }: { project: Project; posit
           ))}
         </Cell>
 
-        <Cell span="half" className="flex flex-col gap-8 px-5 py-6 lg:col-span-5">
-          <p className="text-lg leading-[1.5] tracking-[-0.02em]">{project.description}</p>
-          <div className="flex flex-col gap-4 text-[13px] leading-[1.8] text-body">
+        <Cell span="half" className="flex flex-col gap-8 px-5 py-6 md:px-6 lg:col-span-5">
+          <p className="text-xl leading-[1.45] tracking-[-0.02em]">{project.description}</p>
+          <div className="flex flex-col gap-4 text-[15px] leading-[1.75] text-body">
             {project.paragraphs.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
           {project.builtWithAgents && (
-            <p className="text-[13px] leading-[1.7] text-muted">
+            <p className="text-sm leading-[1.7] text-muted">
               <span aria-hidden="true">{"// "}</span>
               {t("built_with_agents")}
             </p>
           )}
 
-          <dl className="border-t border-line text-[13px]">
+          <dl className="border-t border-line text-sm">
             {facts.map((fact) => (
               <div key={fact.label} className="flex justify-between gap-6 border-b border-line py-3">
                 <dt className="text-muted">{fact.label}</dt>
@@ -120,7 +116,7 @@ function ProjectDetail({ project, position, onClose }: { project: Project; posit
                 href={project.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={cn(project.url && "border-l-0")}
+                className={cn(project.url && "-ml-px")}
               >
                 {t("source")} ↗
               </ButtonLink>

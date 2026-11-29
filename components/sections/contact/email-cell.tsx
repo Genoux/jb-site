@@ -22,6 +22,7 @@ export function EmailCell({ label, placeholder }: { label: string; placeholder: 
     <ContactCell
       label={label}
       value={address ?? placeholder}
+      isPrimary
       href={address ? `mailto:${address}` : undefined}
     />
   );
