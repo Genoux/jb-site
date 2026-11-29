@@ -9,12 +9,9 @@
     "lint": "eslint"
   },
   "dependencies": {
-    "@types/js-yaml": "^4.0.9",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
-    "framer-motion": "^12.38.0",
     "js-yaml": "^4.1.1",
-    "lucide-react": "^1.8.0",
     "next": "16.2.3",
     "next-intl": "^4.9.1",
     "react": "19.2.4",
@@ -23,6 +20,7 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
+    "@types/js-yaml": "^4.0.9",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",

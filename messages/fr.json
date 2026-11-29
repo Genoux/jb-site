@@ -1,54 +1,131 @@
 {
+  "metadata": {
+    "title": "John Barry — Technologue créatif",
+    "description": "John Barry conçoit et développe des logiciels, de l’interface jusqu’au matériel : outils de bureau, systèmes en temps réel et installations interactives. Basé à Montréal."
+  },
   "nav": {
-    "work": "travaux",
-    "about": "à propos",
-    "contact": "contact"
+    "home": "John Barry, retour en haut",
+    "work": "Travaux",
+    "about": "À propos",
+    "contact": "Contact",
+    "status": "Montréal, QC — ouvert aux postes à temps plein",
+    "resume": "CV",
+    "language": "Langue"
   },
   "hero": {
-    "role": "Développeur & Concepteur",
-    "tagline": "Des interfaces qui semblent inévitables.",
-    "location": "Montréal, Québec. Disponible.",
+    "role": "Technologue créatif / Montréal",
+    "tagline": "Je conçois et je développe des logiciels, de l’interface jusqu’au matériel.",
     "cta_work": "Voir les travaux",
-    "cta_contact": "Me contacter →"
+    "cta_contact": "M’écrire"
+  },
+  "intro": {
+    "label": "À propos",
+    "body": "Dix ans entre médias interactifs, installations muséales et systèmes en temps réel. Aujourd’hui, je crée des outils de bureau : je cadre le produit, je prends les décisions d’architecture et de design, et je livre.",
+    "profile_label": "Profil",
+    "host": "john@montréal",
+    "profile": [
+      {
+        "key": "rôle",
+        "value": "Technologue créatif"
+      },
+      {
+        "key": "lieu",
+        "value": "Montréal, QC"
+      },
+      {
+        "key": "statut",
+        "value": "Ouvert aux postes à temps plein",
+        "signal": true
+      },
+      {
+        "key": "spécialités",
+        "value": "Interfaces, outils de bureau, temps réel, matériel"
+      },
+      {
+        "key": "stack",
+        "value": "Next.js, React, Vue, Tailwind, Socket.IO, MQTT, Unity"
+      },
+      {
+        "key": "matériel",
+        "value": "ESP32, DMX, Art-Net, capteurs"
+      },
+      {
+        "key": "langues",
+        "value": "Français, anglais"
+      }
+    ]
+  },
+  "work": {
+    "title": "Travaux",
+    "meta": "{count} projets · {from} — {to}",
+    "filter_label": "Filtrer les projets",
+    "all": "Tous",
+    "categories": {
+      "tools": "Outils",
+      "web": "Web",
+      "installations": "Installations"
+    },
+    "more_title": "Tout le reste est sur GitHub"
+  },
+  "project": {
+    "close": "Fermer",
+    "year": "Année",
+    "category": "Catégorie",
+    "stack": "Stack",
+    "visit": "Voir le projet",
+    "source": "Code source sur GitHub",
+    "built_with_agents": "Réalisé en dirigeant des agents de code IA. J’ai défini l’architecture, conçu l’interface et révisé chaque changement.",
+    "image_alt": "{title}, capture {index}"
   },
   "about": {
-    "heading": "À propos",
-    "bio1": "Je conçois et développe des produits numériques — de la conception d'interface jusqu'au code en production. Mon travail touche aux outils esports, aux installations interactives et aux plateformes web.",
-    "bio2": "Formation en médias interactifs (UQAM). Je m'intéresse à la pile complète : systèmes temps réel, motion design, intégrations matérielles, et les petits détails qui font que le logiciel se sent juste.",
-    "bio3": "Quand je ne construis pas, je pense aux signaux radio, à l'infrastructure de diffusion, et à l'esthétique des outils.",
-    "skills_heading": "Outils & technologies",
-    "available": "Disponible pour nouveaux projets",
-    "location": "Montréal, Québec — Télétravail"
-  },
-  "gallery": {
-    "heading": "Travaux"
-  },
-  "modal": {
-    "visit": "Voir le projet",
-    "source": "Code source",
-    "close": "fermer",
-    "photos": "Images",
-    "open_photos": "Voir les images du projet",
-    "close_photos": "Fermer les images",
-    "back_to_details": "Retour au texte du projet"
+    "title": "À propos",
+    "meta": "Montréal, QC",
+    "how_label": "Ma façon de travailler",
+    "how_lead": "Je façonne le produit, je conçois l’interface et je la construis jusqu’à la livraison.",
+    "how_body": "Je viens des médias interactifs : installations muséales, systèmes en temps réel et matériel. Récemment, je crée des outils de bureau en dirigeant des agents de code IA de bout en bout. Je cadre le problème, je prends les décisions d’architecture et de design, et je révise chaque changement. Chaque projet indique clairement comment il a été réalisé.",
+    "timeline_label": "Parcours",
+    "timeline": [
+      {
+        "year": "2019",
+        "title": "Simbioz",
+        "text": "Installations interactives pour Parcs Canada et le Centre de découverte de Muskoka."
+      },
+      {
+        "year": "2022",
+        "title": "UQAM",
+        "text": "Projet de fin de baccalauréat en médias interactifs : Navak."
+      },
+      {
+        "year": "2024",
+        "title": "Outils esports",
+        "text": "Lowping, puis ARAM Draft Pick."
+      },
+      {
+        "year": "2026",
+        "title": "Outils de bureau",
+        "text": "Offhand, Overview, Squiggle, Noted, Signal et Monotub."
+      }
+    ]
   },
   "contact": {
-    "heading": "Contact",
-    "blurb": "Un projet en tête ? Parlons-en. Je réponds à chaque message, généralement dans les 24 heures.",
-    "cta": "Envoyer un message",
-    "elsewhere": "Ailleurs",
-    "email_label": "Courriel",
-    "cv_handle": "télécharger pdf",
-    "footer": "Construit avec Next.js. Montréal, Québec."
+    "title": "Contact",
+    "meta": "Réponse habituellement en moins d’un jour",
+    "email": "Courriel",
+    "email_reveal": "Afficher l’adresse",
+    "github": "GitHub",
+    "linkedin": "LinkedIn",
+    "resume": "CV",
+    "resume_action": "Télécharger le PDF"
+  },
+  "footer": {
+    "copyright": "© {year} John Barry",
+    "photo": "Photo : {credit}",
+    "top": "Retour en haut"
   },
   "not_found": {
-    "label": "Erreur",
-    "headline_sub": "Vous avez trouvé une page qui n'existe pas.",
-    "headline_sub2": "Impressionnant, dans le mauvais sens.",
-    "cmd1": "> cd /accueil",
-    "cmd2": "> bash: /accueil : aucun fichier ou dossier de ce type",
-    "cmd3": "> sudo find / -name \"ce-que-vous-cherchiez\"",
-    "cmd4": "> Permission refusée.",
-    "back": "← Retour"
+    "label": "Erreur 404",
+    "title": "Cette page n’existe pas.",
+    "command": "cd /",
+    "back": "Retour à l’accueil"
   }
 }

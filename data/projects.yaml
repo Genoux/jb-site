@@ -1,50 +1,162 @@
-# Projets — John Barry (@Genoux)
-
-- id: navak-dashboard
-  year: 2022
-  tags: [vue.js, websocket, hardware, dmx, mqtt, real-time]
+- id: offhand
+  year: 2026
+  category: tools
+  stack: [Rust, Wayland]
+  built_with_agents: true
   title:
-    fr: Navak Dashboard
-    en: Navak Dashboard
+    fr: Offhand
+    en: Offhand
   description:
-    fr: Tableau de bord temps réel pour une installation artistique interactive pilotée par des capteurs de fréquence cardiaque.
-    en: Real-time control dashboard for an interactive art installation driven by heartbeat sensors.
+    fr: Maintenir une touche, parler, relâcher. Dictée locale pour Linux.
+    en: Hold a key, talk, let go. Local dictation for Linux.
   detail:
     fr: |
-      Navak est une installation artistique interactive développée comme projet
-      de fin de baccalauréat en médias interactifs à l'UQAM (Montréal). Les
-      participants posent les mains sur des capteurs BPM Bluetooth — chaque
-      personne se voit attribuer une lanterne physique qui s'illumine au rythme
-      de son propre battement de cœur.
+      Offhand tape ce que vous avez dit là où se trouvait votre curseur. La
+      transcription se fait sur l'appareil. Un passage de nettoyage optionnel
+      ajoute la ponctuation et retire les mots de remplissage via une clé
+      OpenRouter.
 
-      Ce tableau de bord surveille et contrôle l'ensemble du système en temps
-      réel : état et couleur des lanternes, stations de scan BPM, fixtures
-      d'éclairage DMX, détection de présence et infrastructure serveur. La
-      communication passe par WebSocket, MQTT et Art-Net.
-
-      Présenté dans le cadre d'une déambulation interactive à Laval, Québec.
+      Fonctionne sous Linux avec un compositeur wlroots comme Hyprland ou Sway.
     en: |
-      Navak is an interactive artistic installation developed as a final
-      bachelor's project in interactive media at UQAM (Montréal). Participants
-      place their hands on Bluetooth BPM sensors — each person is assigned a
-      physical lantern that illuminates to the rhythm of their own heartbeat.
+      Offhand types what you said where your cursor was. Speech is transcribed
+      on-device. An optional cleanup pass adds punctuation and removes filler
+      words through an OpenRouter key.
 
-      This dashboard monitors and controls the full system in real time: lantern
-      states and colours, BPM scan stations, DMX lighting fixtures, presence
-      detection, and server infrastructure. Communication runs over WebSocket,
-      MQTT, and Art-Net.
-
-      Presented as part of an interactive walkthrough in Laval, Québec.
-  url: https://actualites.uqam.ca/2022/une-deambulation-interactive-laval/
-  github: https://github.com/Genoux/navak-dashboard
+      Runs on Linux with a wlroots compositor such as Hyprland or Sway.
+  github: https://github.com/Genoux/offhand
   images:
-    - /projects/navak-dashboard/01.png
-    - /projects/navak-dashboard/02.png
-    - /projects/navak-dashboard/03.png
+    - /projects/offhand/01.png
+    - /projects/offhand/02.png
+    - /projects/offhand/03.png
+
+- id: overview
+  year: 2026
+  category: tools
+  stack: [Tauri, Rust]
+  built_with_agents: true
+  title:
+    fr: Overview
+    en: Overview
+  description:
+    fr: Chaque session d'agent de code sur mes machines, classée selon ce qui m'attend.
+    en: Every coding-agent session on my machines, ranked by what needs me.
+  detail:
+    fr: |
+      Overview suit mes agents de code pour que je sache toujours quoi faire
+      ensuite. L'app montre ce qui m'attend, ce qui tourne et ce qui est
+      terminé sur toutes mes machines, et garde une courte liste de tâches.
+    en: |
+      Overview keeps track of my coding agents so I always know what's next.
+      It shows what needs me, what's running and what's done across all my
+      machines, and keeps a short list of tasks.
+  github: https://github.com/Genoux/overview
+  images:
+    - /projects/overview/01.png
+
+- id: squiggle
+  year: 2026
+  category: tools
+  stack: [Rust, Harper]
+  built_with_agents: true
+  title:
+    fr: Squiggle
+    en: Squiggle
+  description:
+    fr: Les fautes soulignées là où vous les avez tapées, dans n'importe quelle app.
+    en: Spelling and grammar mistakes underlined in any text field.
+  detail:
+    fr: |
+      Squiggle souligne les fautes d'orthographe et de grammaire dans n'importe
+      quel champ de texte. Survolez une faute pour voir la correction.
+
+      La vérification se fait sur l'appareil avec Harper. Les suggestions IA
+      sont optionnelles. Fonctionne sous macOS et sous Linux avec Hyprland.
+    en: |
+      Squiggle underlines spelling and grammar mistakes in any text field.
+      Hover a mistake to see the fix.
+
+      Checking runs on-device with Harper. AI suggestions are optional. Runs on
+      macOS and on Linux with Hyprland.
+  github: https://github.com/Genoux/squiggle
+  images:
+    - /projects/squiggle/01.png
+
+- id: noted
+  year: 2026
+  category: tools
+  stack: [Rust, Tauri]
+  built_with_agents: true
+  title:
+    fr: Noted
+    en: Noted
+  description:
+    fr: Un bloc-notes qui s'ouvre d'une seule touche.
+    en: A scratchpad that opens with one keypress.
+  detail:
+    fr: |
+      Noted s'ouvre d'une seule touche. Notez la pensée, puis fermez. Les notes
+      sont enregistrées en fichiers Markdown simples.
+
+      Port Linux (Wayland) de Wisp.
+    en: |
+      Noted opens with one keypress. Write the thought down and close it. Notes
+      are saved as plain Markdown files.
+
+      A Linux (Wayland) port of Wisp.
+  github: https://github.com/Genoux/noted
+  images:
+    - /projects/noted/01.png
+
+- id: signal
+  year: 2026
+  category: tools
+  stack: [Design tokens, CSS]
+  built_with_agents: true
+  title:
+    fr: Signal
+    en: Signal
+  description:
+    fr: Le design system derrière Overview et mes autres apps.
+    en: The design system behind Overview and my other apps.
+  detail:
+    fr: |
+      Signal regroupe les design tokens, le CSS généré à partir d'eux et un
+      petit ensemble de composants en CSS pur. Aucun framework, aucune
+      dépendance.
+    en: |
+      Signal holds the design tokens, the CSS generated from them and a small
+      set of plain-CSS components. No framework and no dependencies.
+  github: https://github.com/Genoux/signal
+  images:
+    - /projects/signal/01.png
+
+- id: monotub
+  year: 2026
+  category: tools
+  stack: [ESP32, MQTT, TUI]
+  title:
+    fr: Monotub
+    en: Monotub
+  description:
+    fr: Garde un bac de champignons à la bonne humidité. ESP32, serveur, TUI et widget.
+    en: Keeps a tub of mushrooms at the right humidity. ESP32, server, TUI and widget.
+  detail:
+    fr: |
+      Un ESP32 lit un capteur d'humidité et commande un brumisateur et un
+      ventilateur. Un serveur, une interface terminal et un widget de bureau
+      montrent ce qu'il fait et permettent de reprendre la main.
+    en: |
+      An ESP32 reads one humidity sensor and switches a mister and a fan. A
+      server, a terminal UI and a desktop widget show what it's doing and let
+      you take over.
+  github: https://github.com/Genoux/monotub
+  images:
+    - /projects/monotub/01.png
 
 - id: aram-draft-pick
   year: 2025
-  tags: [next.js, socket.io, supabase, zustand, real-time, esports]
+  category: web
+  stack: [Next.js, Socket.IO, Supabase]
   title:
     fr: ARAM Draft Pick
     en: ARAM Draft Pick
@@ -84,7 +196,8 @@
 
 - id: lowping
   year: 2024
-  tags: [next.js, framer-motion, tanstack-query, typescript]
+  category: web
+  stack: [Next.js, Framer Motion, TanStack Query]
   title:
     fr: Lowping
     en: Lowping
@@ -122,9 +235,53 @@
     - https://raw.githubusercontent.com/Genoux/lowping-website/main/public/lowping.png
     - https://raw.githubusercontent.com/Genoux/lowping-website/main/public/banner-hero.png
 
+- id: navak-dashboard
+  year: 2022
+  category: installations
+  stack: [Vue, WebSocket, MQTT, DMX]
+  title:
+    fr: Navak Dashboard
+    en: Navak Dashboard
+  description:
+    fr: Tableau de bord temps réel pour une installation artistique interactive pilotée par des capteurs de fréquence cardiaque.
+    en: Real-time control dashboard for an interactive art installation driven by heartbeat sensors.
+  detail:
+    fr: |
+      Navak est une installation artistique interactive développée comme projet
+      de fin de baccalauréat en médias interactifs à l'UQAM (Montréal). Les
+      participants posent les mains sur des capteurs BPM Bluetooth — chaque
+      personne se voit attribuer une lanterne physique qui s'illumine au rythme
+      de son propre battement de cœur.
+
+      Ce tableau de bord surveille et contrôle l'ensemble du système en temps
+      réel : état et couleur des lanternes, stations de scan BPM, fixtures
+      d'éclairage DMX, détection de présence et infrastructure serveur. La
+      communication passe par WebSocket, MQTT et Art-Net.
+
+      Présenté dans le cadre d'une déambulation interactive à Laval, Québec.
+    en: |
+      Navak is an interactive artistic installation developed as a final
+      bachelor's project in interactive media at UQAM (Montréal). Participants
+      place their hands on Bluetooth BPM sensors — each person is assigned a
+      physical lantern that illuminates to the rhythm of their own heartbeat.
+
+      This dashboard monitors and controls the full system in real time: lantern
+      states and colours, BPM scan stations, DMX lighting fixtures, presence
+      detection, and server infrastructure. Communication runs over WebSocket,
+      MQTT, and Art-Net.
+
+      Presented as part of an interactive walkthrough in Laval, Québec.
+  url: https://actualites.uqam.ca/2022/une-deambulation-interactive-laval/
+  github: https://github.com/Genoux/navak-dashboard
+  images:
+    - /projects/navak-dashboard/01.png
+    - /projects/navak-dashboard/02.png
+    - /projects/navak-dashboard/03.png
+
 - id: strof-i23
   year: 2019
-  tags: [javascript, interactive, museum, multiplayer, parks-canada]
+  category: installations
+  stack: [JavaScript, Kiosk]
   title:
     fr: STROF i23
     en: STROF i23
@@ -169,7 +326,8 @@
 
 - id: watershed-wonders
   year: 2019
-  tags: [unity, c#, interactive, museum, aquarium]
+  category: installations
+  stack: [Unity, C#]
   title:
     fr: Watershed Wonders
     en: Watershed Wonders

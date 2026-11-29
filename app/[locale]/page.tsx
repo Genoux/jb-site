@@ -1,25 +1,31 @@
-import { getProjects } from "@/lib/projects";
-import Nav from "../components/Nav";
-import Hero from "../components/Hero";
-import About from "../components/About";
-import Gallery from "../components/Gallery";
-import Contact from "../components/Contact";
+import { notFound } from "next/navigation";
+import { setRequestLocale } from "next-intl/server";
+import { GridFrame, GridSection, LatticeSpotlight } from "@/components/grid";
+import { BottomBlur } from "@/components/ui";
+import { About, Contact, Hero, Intro, SiteFooter, SiteNav, Work } from "@/components/sections";
+import { isLocale } from "@/i18n/routing";
+import { getProjects } from "@/lib/load-projects";
 
-type Props = {
-  params: Promise<{ locale: string }>;
-};
-
-export default async function Home({ params }: Props) {
+export default async function Home({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
-  const projects = getProjects(locale as "fr" | "en");
+  if (!isLocale(locale)) notFound();
+  setRequestLocale(locale);
 
   return (
-    <main className="relative">
-      <Nav />
-      <Hero />
-      <Gallery projects={projects} />
-      <About />
-      <Contact />
-    </main>
+    <GridFrame>
+      <SiteNav />
+      <main className="flex flex-col gap-px">
+        <GridSection>
+          <Hero />
+          <Intro />
+        </GridSection>
+        <Work projects={getProjects(locale)} />
+        <About />
+        <Contact />
+      </main>
+      <SiteFooter />
+      <BottomBlur />
+      <LatticeSpotlight />
+    </GridFrame>
   );
 }

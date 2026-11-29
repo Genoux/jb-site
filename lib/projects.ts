@@ -1,47 +1,30 @@
-import fs from "fs";
-import path from "path";
-import yaml from "js-yaml";
+export const PROJECT_CATEGORIES = ["tools", "web", "installations"] as const;
 
-type LocalizedString = { fr: string; en: string };
-
-type RawProject = {
-  id: string;
-  year: number;
-  tags: string[];
-  title: LocalizedString;
-  description: LocalizedString;
-  detail: LocalizedString;
-  url?: string;
-  github?: string;
-  images: string[];
-};
+export type ProjectCategory = (typeof PROJECT_CATEGORIES)[number];
 
 export type Project = {
   id: string;
   year: number;
-  tags: string[];
+  category: ProjectCategory;
+  stack: string[];
+  builtWithAgents: boolean;
   title: string;
   description: string;
-  detail: string;
+  paragraphs: string[];
   url?: string;
   github?: string;
   images: string[];
 };
 
-export function getProjects(locale: "fr" | "en" = "fr"): Project[] {
-  const filePath = path.join(process.cwd(), "data", "projects.yaml");
-  const content = fs.readFileSync(filePath, "utf8");
-  const raw = yaml.load(content) as RawProject[];
+export const countByCategory = (projects: Project[]) =>
+  Object.fromEntries(
+    PROJECT_CATEGORIES.map((category) => [
+      category,
+      projects.filter((project) => project.category === category).length,
+    ]),
+  ) as Record<ProjectCategory, number>;
 
-  return raw.map((p) => ({
-    id: p.id,
-    year: p.year,
-    tags: p.tags,
-    title: p.title[locale],
-    description: p.description[locale],
-    detail: p.detail[locale],
-    url: p.url,
-    github: p.github,
-    images: p.images,
-  }));
-}
+export const yearRange = (projects: Project[]) => {
+  const years = projects.map((project) => project.year);
+  return { from: Math.min(...years), to: Math.max(...years) };
+};

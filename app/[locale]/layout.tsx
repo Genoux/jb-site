@@ -1,32 +1,29 @@
 import type { Metadata } from "next";
-import { NextIntlClientProvider } from "next-intl";
-import { getMessages } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { routing } from "@/i18n/routing";
+import { NextIntlClientProvider } from "next-intl";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { isLocale, routing } from "@/i18n/routing";
+import { geistMono } from "@/lib/fonts";
+import "../globals.css";
 
-export const metadata: Metadata = {
-  title: "John Barry — Développeur",
-  description:
-    "Portfolio de John Barry (@Genoux) — médias interactifs et plateformes web. Basé à Montréal.",
-};
+export const generateStaticParams = () => routing.locales.map((locale) => ({ locale }));
 
-type Props = {
-  children: React.ReactNode;
-  params: Promise<{ locale: string }>;
-};
-
-export default async function LocaleLayout({ children, params }: Props) {
+export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Promise<Metadata> {
   const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "metadata" });
+  return { title: t("title"), description: t("description") };
+}
 
-  if (!routing.locales.includes(locale as "fr" | "en")) {
-    notFound();
-  }
-
-  const messages = await getMessages();
+export default async function LocaleLayout({ children, params }: LayoutProps<"/[locale]">) {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
+  setRequestLocale(locale);
 
   return (
-    <NextIntlClientProvider messages={messages}>
-      {children}
-    </NextIntlClientProvider>
+    <html lang={locale} className={geistMono.variable}>
+      <body>
+        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+      </body>
+    </html>
   );
 }
