@@ -2,7 +2,7 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Cell, GridRow } from "@/components/grid";
 import { ButtonLink, MetaLabel, ParallaxLayer, RiseMask } from "@/components/ui";
-import heroPhoto from "@/public/images/hero-mist.jpg";
+import heroPhoto from "@/public/images/hero-storm.jpg";
 
 export function Hero() {
   const t = useTranslations("hero");
@@ -10,7 +10,7 @@ export function Hero() {
 
   return (
     <GridRow id="top">
-      <Cell className="h-[min(720px,86svh)] overflow-hidden">
+      <Cell className="h-[min(720px,86svh)] overflow-hidden bg-bg">
         <ParallaxLayer>
           <Image
             src={heroPhoto}
@@ -19,12 +19,16 @@ export function Hero() {
             preload
             placeholder="blur"
             sizes="100vw"
-            className="scale-105 object-cover object-[center_45%] opacity-70 blur-[2px] saturate-[.8]"
+            className="object-cover object-[center_40%] opacity-80"
           />
         </ParallaxLayer>
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-linear-to-b from-bg/40 via-bg/30 via-40% to-cell to-97%"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-[radial-gradient(ellipse_70%_65%_at_50%_42%,transparent_25%,color-mix(in_oklab,var(--color-bg)_70%,transparent)_70%,var(--color-bg)_100%)]"
         />
         <div aria-hidden="true" className="film-grain absolute inset-0" />
 

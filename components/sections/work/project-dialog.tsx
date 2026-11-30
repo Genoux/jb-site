@@ -96,9 +96,9 @@ function ProjectDetail({ project, onClose }: { project: Project; onClose: () => 
             </p>
           )}
 
-          <dl className="border-t border-line text-sm">
+          <dl className="-mx-5 border-t border-line text-sm md:-mx-6">
             {facts.map((fact) => (
-              <div key={fact.label} className="flex justify-between gap-6 border-b border-line py-3">
+              <div key={fact.label} className="flex justify-between gap-6 border-b border-line px-5 py-3 md:px-6">
                 <dt className="text-muted">{fact.label}</dt>
                 <dd className="text-right">{fact.value}</dd>
               </div>
