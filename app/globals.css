@@ -1,5 +1,22 @@
 @import "tailwindcss";
 
+/* Viewports big enough to hold the whole footer, which the sticky reveal requires. */
+@custom-variant roomy (@media (width >= 48rem) and (height >= 40rem));
+
+/* Touch screens get every hover style while a finger presses, so the interactions are not desktop-only. */
+@custom-variant hover {
+  @media (hover: hover) {
+    &:hover {
+      @slot;
+    }
+  }
+  @media (hover: none) {
+    &:active {
+      @slot;
+    }
+  }
+}
+
 @theme {
   --color-bg: #0b0b0a;
   --color-cell: #0e0e0d;

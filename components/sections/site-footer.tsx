@@ -8,14 +8,15 @@ import { FooterReveal } from "./footer-reveal";
 
 const externalLinkProps = { target: "_blank", rel: "noopener noreferrer" } as const;
 const linkCellClassName = cn(
-  cellVariants({ span: "third", hover: "raise" }),
-  "group relative flex min-h-44 flex-col justify-between gap-6 overflow-hidden px-5 py-5 md:px-6",
+  cellVariants({ span: null, hover: "raise" }),
+  "group relative col-span-12 flex min-h-32 md:col-span-4 flex-col md:min-h-44 justify-between gap-6 overflow-hidden px-5 py-5 md:px-6",
 );
 const creditCellClassName = "flex h-14 items-center px-5 text-sm text-muted md:px-6";
 
 /**
- * Sits behind the page (z-0, sticky to the viewport bottom) so the content layer scrolls up off it
- * like a lid. It must stay shorter than the viewport, or its top would never be revealed.
+ * On roomy viewports it sits behind the page (z-0, sticky to the viewport bottom) so the content layer
+ * scrolls up off it like a lid. Smaller screens stack it taller than the viewport, where a sticky footer
+ * would never reveal its top, so there it simply follows the page.
  */
 export function SiteFooter() {
   const t = useTranslations("contact");
@@ -28,7 +29,7 @@ export function SiteFooter() {
   ] as const;
 
   return (
-    <footer aria-labelledby="contact-title" className="sticky bottom-0 z-0 px-2 pt-6 pb-24 sm:px-4 lg:px-6">
+    <footer aria-labelledby="contact-title" className="relative z-0 px-2 pt-6 pb-24 roomy:sticky roomy:bottom-0 sm:px-4 lg:px-6">
       <FooterReveal>
         <GridFrame>
           <GridRow>
@@ -50,7 +51,7 @@ export function SiteFooter() {
           <GridRow>
             {links.map((link) => (
               <a key={link.label} {...link.props} className={linkCellClassName}>
-                {link.logo && <AsciiLogo name={link.logo} className="text-[15px]" />}
+                {link.logo && <AsciiLogo name={link.logo} className="text-[11px] lg:text-[15px]" />}
                 <MetaLabel className="relative">{link.label}</MetaLabel>
                 <span className="relative flex items-center gap-2 text-lg">
                   <ScrambleText text={link.value} />

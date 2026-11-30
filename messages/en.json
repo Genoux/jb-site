@@ -9,14 +9,16 @@
     "about": "About",
     "contact": "Contact",
     "resume": "Download CV",
+    "resume_short": "CV",
+    "menu": "Menu",
     "language": "Language",
     "location": "Montréal, QC"
   },
   "hero": {
     "role": "Creative technologist / Montréal",
     "tagline": "I design and build software from the interface down to the hardware.",
-    "cta_work": "See the work",
-    "cta_contact": "Get in touch"
+    "cta_work": "See work",
+    "cta_contact": "Reach me"
   },
   "intro": {
     "body": "Ten years across interactive media, museum installations and real-time systems. These days I build desktop tools: I frame the product, make the architecture and design calls, and ship.",
