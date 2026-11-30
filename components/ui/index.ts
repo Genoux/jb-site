@@ -1,7 +1,7 @@
 export { ArrowIcon } from "./arrow-icon";
 export { AsciiLogo } from "./ascii-logo";
 export { BottomBlur } from "./bottom-blur";
-export { ButtonLink, buttonClassName } from "./button-link";
+export { ButtonLink } from "./button-link";
 export { MetaLabel } from "./meta-label";
 export { ParallaxLayer } from "./parallax-layer";
 export { RiseMask } from "./rise-mask";
