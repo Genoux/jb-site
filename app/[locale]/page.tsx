@@ -1,4 +1,4 @@
-import { notFound } from "next/navigation";
+import { redirect } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import { GridFrame, GridSection, LatticeSpotlight } from "@/components/grid";
 import { BottomBlur } from "@/components/ui";
@@ -8,7 +8,7 @@ import { getProjects } from "@/lib/load-projects";
 
 export default async function Home({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
-  if (!isLocale(locale)) notFound();
+  if (!isLocale(locale)) redirect("/");
   setRequestLocale(locale);
 
   return (

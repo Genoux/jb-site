@@ -23,9 +23,9 @@ export function LinkCell({ label, value, logo, direction, isPairedOnMobile, clas
       )}
       {...props}
     >
-      {logo && <AsciiLogo name={logo} />}
+      {logo && <AsciiLogo name={logo} className="text-[15px]" />}
       <MetaLabel className="relative">{label}</MetaLabel>
-      <span className="relative flex items-center justify-between gap-4 text-lg">
+      <span className="relative flex items-center gap-2 text-lg">
         <ScrambleText text={value} />
         <ArrowIcon direction={direction} className="text-muted group-hover:text-fg" />
       </span>
