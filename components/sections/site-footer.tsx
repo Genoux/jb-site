@@ -35,7 +35,7 @@ export function SiteFooter() {
               </h2>
             </Cell>
             <EmailButton className="group relative col-span-12 flex min-h-40 cursor-pointer flex-col justify-between gap-8 overflow-hidden bg-fg px-5 py-8 text-left text-bg transition-colors duration-200 ease-out-soft hover:bg-body focus-visible:outline-bg md:col-span-4 md:px-6">
-              <AsciiLogo name="email" className="text-bg/15 group-hover:text-bg/30" />
+              <AsciiLogo name="email" className="text-[13.5px] text-bg/15 group-hover:text-bg/30" />
               <MetaLabel className="relative text-bg/60">{t("email")}</MetaLabel>
               <span className="relative flex items-center justify-between gap-4">
                 <span className="font-pixel text-3xl group-hover:[--pixel-shape:20]">{t("email_action")}</span>
