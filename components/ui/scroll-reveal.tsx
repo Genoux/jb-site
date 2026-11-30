@@ -13,7 +13,7 @@ type ScrollRevealProps = {
 export function ScrollReveal({ children, className, distance = 48 }: ScrollRevealProps) {
   const revealRef = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: revealRef, offset: ["start end", "start 65%"] });
+  const { scrollYProgress } = useScroll({ target: revealRef, offset: ["start end", "start 80%"] });
   const opacity = useTransform(scrollYProgress, [0, 1], [0, 1]);
   const y = useTransform(scrollYProgress, [0, 1], [distance, 0]);
 

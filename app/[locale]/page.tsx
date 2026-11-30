@@ -13,9 +13,10 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
 
   return (
     <>
+      {/* Outside the content layer so it stays pinned once the layer has scrolled away on small screens. */}
+      <SiteNav />
       {/* No bottom gutter: the layer must end on the frame's border so the footer slides out from under a line. */}
-      <div className="relative z-10 bg-bg px-2 pt-2 sm:px-4 sm:pt-4 lg:px-6 lg:pt-6">
-        <SiteNav />
+      <div className="relative z-10 bg-bg px-2 sm:px-4 lg:px-6">
         <GridFrame className="rounded-t-none after:rounded-t-none after:border-t-0">
           <main className="flex flex-col gap-px">
             <GridSection>

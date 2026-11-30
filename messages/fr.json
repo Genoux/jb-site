@@ -9,14 +9,16 @@
     "about": "À propos",
     "contact": "Contact",
     "resume": "Télécharger le CV",
+    "resume_short": "CV",
+    "menu": "Menu",
     "language": "Langue",
     "location": "Montréal, QC"
   },
   "hero": {
     "role": "Technologue créatif / Montréal",
     "tagline": "Je conçois et je développe des logiciels, de l’interface jusqu’au matériel.",
-    "cta_work": "Voir les travaux",
-    "cta_contact": "Me contacter"
+    "cta_work": "Les projets",
+    "cta_contact": "Me joindre"
   },
   "intro": {
     "body": "Dix ans entre médias interactifs, installations muséales et systèmes en temps réel. Aujourd’hui, je crée des outils de bureau : je cadre le produit, je prends les décisions d’architecture et de design, et je livre.",
