@@ -136,11 +136,5 @@
     "copyright": "© {year} John Barry",
     "photo": "Photo: {credit}",
     "top": "Back to top"
-  },
-  "not_found": {
-    "label": "Error 404",
-    "title": "This page doesn't exist.",
-    "command": "cd /",
-    "back": "Back to home"
   }
 }
