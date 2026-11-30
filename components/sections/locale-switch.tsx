@@ -26,7 +26,7 @@ export function LocaleSwitch({ label, linkClassName, className }: LocaleSwitchPr
           aria-current={locale === activeLocale ? "true" : undefined}
           className={cn(
             linkClassName,
-            "flex-1 justify-center uppercase",
+            "flex-1 justify-center px-3 uppercase",
             locale === activeLocale && "text-fg underline decoration-1 underline-offset-[6px]",
           )}
         >
