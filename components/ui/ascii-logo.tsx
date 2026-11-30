@@ -9,14 +9,14 @@ type AsciiLogoProps = {
 /**
  * Bleeds off the top-right corner of its container (which must be `relative overflow-hidden` and a
  * `group`) and fades toward the content. leading-[1.2] squares Geist Mono's cell so the art keeps its
- * proportions. One size everywhere so every link cell carries the same mark.
+ * proportions. One size everywhere so every link cell carries the same mark; phones drop it, as their cells are too small to hold text over it.
  */
 export function AsciiLogo({ name, className }: AsciiLogoProps) {
   return (
     <pre
       aria-hidden="true"
       className={cn(
-        "pointer-events-none absolute -top-10 -right-10 text-[19px] leading-[1.2] text-line-strong transition-colors duration-300 ease-out-soft group-hover:text-body",
+        "pointer-events-none absolute -top-10 -right-10 hidden text-[19px] leading-[1.2] md:block text-line-strong transition-colors duration-300 ease-out-soft group-hover:text-body",
         "[mask-image:linear-gradient(to_bottom_left,black_35%,transparent_95%)]",
         className,
       )}
