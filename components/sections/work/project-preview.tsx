@@ -1,18 +1,65 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { MetaLabel } from "@/components/ui";
 import type { Project } from "@/lib/projects";
+import { cn } from "@/lib/utils";
 
 const WIPE_HIDDEN = "inset(0 0 100% 0)";
 const WIPE_SHOWN = "inset(0 0 0% 0)";
 
+/**
+ * Whether the sticky card has been pushed to the bottom of its cell. Its bottom border then meets the
+ * grid rule below, and overlapping the two is not reliable: the sticky layer is snapped to whole pixels
+ * while the rule can sit on a fractional one, which reads as a double line.
+ */
+function useIsAtCellEnd(cardRef: React.RefObject<HTMLElement | null>) {
+  const [isAtCellEnd, setIsAtCellEnd] = useState(false);
+
+  useEffect(() => {
+    const card = cardRef.current;
+    const cell = card?.parentElement;
+    if (!card || !cell) return;
+
+    let frame = 0;
+    const measure = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const gapToCellEnd = cell.getBoundingClientRect().bottom - card.getBoundingClientRect().bottom;
+        setIsAtCellEnd(gapToCellEnd < 1);
+      });
+    };
+
+    measure();
+    window.addEventListener("scroll", measure, { passive: true });
+    window.addEventListener("resize", measure);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", measure);
+      window.removeEventListener("resize", measure);
+    };
+  }, [cardRef]);
+
+  return isAtCellEnd;
+}
+
 export function ProjectPreview({ project }: { project: Project }) {
   const t = useTranslations("work");
   const prefersReducedMotion = useReducedMotion();
+  const cardRef = useRef<HTMLElement>(null);
+  const isAtCellEnd = useIsAtCellEnd(cardRef);
 
   return (
-    <figure className="sticky top-16 -mt-px flex w-full flex-col self-start border-y border-line">
+    <figure
+      ref={cardRef}
+      className={cn(
+        "sticky top-16 -mt-px flex w-full flex-col self-start border-y border-line bg-cell",
+        isAtCellEnd && "border-b-transparent",
+      )}
+    >
       <div className="relative aspect-16/11 overflow-hidden border-b border-line bg-bg">
         <AnimatePresence initial={false}>
           <motion.div

@@ -1,12 +1,12 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import { Cell, cellVariants, GridRow } from "@/components/grid";
-import { ButtonLink } from "@/components/ui";
+import { cellVariants, GridRow, Cell } from "@/components/grid";
+import { ArrowIcon, ScrambleText } from "@/components/ui";
 import type { Project } from "@/lib/projects";
 import { cn } from "@/lib/utils";
+import { ProjectGallery } from "./project-gallery";
 
 type ProjectDialogProps = {
   project: Project | null;
@@ -15,28 +15,55 @@ type ProjectDialogProps = {
 
 export function ProjectDialog({ project, onClose }: ProjectDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const [isGalleryExpanded, setIsGalleryExpanded] = useState(false);
 
   useEffect(() => {
     const dialog = dialogRef.current;
     if (project && dialog && !dialog.open) dialog.showModal();
   }, [project]);
 
+  const handleClose = () => {
+    setIsGalleryExpanded(false);
+    onClose();
+  };
+
+  // Escape leaves the expanded gallery first; a second press closes the dialog.
+  const handleCancel = (event: React.SyntheticEvent<HTMLDialogElement>) => {
+    if (!isGalleryExpanded) return;
+    event.preventDefault();
+    setIsGalleryExpanded(false);
+  };
+
   return (
     <dialog
       ref={dialogRef}
-      onClose={onClose}
+      onClose={handleClose}
+      onCancel={handleCancel}
       onClick={(event) => event.target === dialogRef.current && dialogRef.current.close()}
       aria-labelledby="project-dialog-title"
-      className="project-dialog m-auto max-h-[calc(100svh-2rem)] w-[min(1200px,calc(100vw-1rem))] overflow-y-auto border border-line bg-line p-0 text-fg backdrop:bg-bg/80 backdrop:backdrop-blur-sm"
+      className="project-dialog fixed inset-0 m-auto h-[calc(100svh-1rem)] max-h-none w-[calc(100vw-1rem)] max-w-none overflow-hidden border border-line bg-line p-0 text-fg backdrop:bg-bg/60 backdrop:backdrop-blur-[3px] sm:h-[calc(100svh-2rem)] sm:w-[calc(100vw-2rem)] md:h-[min(920px,calc(100svh-4rem))] md:w-[min(1440px,calc(100vw-4rem))]"
     >
       {project && (
-        <ProjectDetail project={project} onClose={() => dialogRef.current?.close()} />
+        <ProjectDetail
+          key={project.id}
+          project={project}
+          isGalleryExpanded={isGalleryExpanded}
+          onToggleGallery={() => setIsGalleryExpanded((isExpanded) => !isExpanded)}
+          onClose={() => dialogRef.current?.close()}
+        />
       )}
     </dialog>
   );
 }
 
-function ProjectDetail({ project, onClose }: { project: Project; onClose: () => void }) {
+type ProjectDetailProps = {
+  project: Project;
+  isGalleryExpanded: boolean;
+  onToggleGallery: () => void;
+  onClose: () => void;
+};
+
+function ProjectDetail({ project, isGalleryExpanded, onToggleGallery, onClose }: ProjectDetailProps) {
   const t = useTranslations("project");
   const tWork = useTranslations("work");
 
@@ -46,9 +73,14 @@ function ProjectDetail({ project, onClose }: { project: Project; onClose: () => 
     { label: t("stack"), value: project.stack.join(", ") },
   ];
 
+  const actions = [
+    project.url && { label: t("visit"), href: project.url },
+    project.github && { label: t("source"), href: project.github },
+  ].filter((action) => !!action);
+
   return (
-    <div className="flex flex-col gap-px">
-      <GridRow className="sticky top-0 z-10 grid-cols-[1fr_auto]">
+    <div className="flex h-full flex-col gap-px">
+      <GridRow className="shrink-0 grid-cols-[1fr_auto]">
         <Cell span={null} className="flex h-16 items-center px-5 md:px-6">
           <h2 id="project-dialog-title" className="font-pixel text-3xl">
             {project.title}
@@ -60,70 +92,81 @@ function ProjectDetail({ project, onClose }: { project: Project; onClose: () => 
           autoFocus
           className={cn(
             cellVariants({ span: null, hover: "raise" }),
-            "h-16 cursor-pointer px-6 text-sm text-body hover:text-fg",
+            "flex size-16 cursor-pointer items-center justify-center text-body hover:text-fg",
           )}
+          aria-label={t("close")}
         >
-          {t("close")} ✕
+          <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" className="size-4">
+            <path d="M3 3l10 10M13 3 3 13" />
+          </svg>
         </button>
       </GridRow>
 
-      <GridRow>
-        <Cell span="half" className="flex flex-col lg:col-span-7">
-          {project.images.map((src, index) => (
-            <div key={src} className="relative aspect-16/10 border-b border-line bg-bg">
-              <Image
-                src={src}
-                alt={t("image_alt", { title: project.title, index: index + 1 })}
-                fill
-                sizes="(min-width: 1024px) 700px, (min-width: 768px) 50vw, 100vw"
-                className="object-cover"
-              />
-            </div>
-          ))}
-        </Cell>
+      {/*
+        Below lg the whole body scrolls as one column: a side column any narrower leaves wide screenshots
+        floating in empty space. From lg the panel keeps its own scroll beside the gallery, and expanding
+        animates its track to zero so the gallery takes the full width.
+      */}
+      <div
+        style={isGalleryExpanded ? { "--panel-track": "0px" } as React.CSSProperties : undefined}
+        className="flex min-h-0 flex-1 flex-col overflow-y-auto bg-cell [--panel-width:380px] lg:grid lg:grid-cols-[minmax(0,1fr)_var(--panel-track,var(--panel-width))] lg:overflow-hidden lg:transition-[grid-template-columns] lg:duration-500 lg:ease-out-soft xl:[--panel-width:440px]"
+      >
+        <ProjectGallery
+          title={project.title}
+          images={project.images}
+          isExpanded={isGalleryExpanded}
+          onToggleExpanded={onToggleGallery}
+          className="aspect-16/10 shrink-0 lg:aspect-auto lg:min-h-0"
+        />
 
-        <Cell span="half" className="flex flex-col gap-8 px-5 py-6 md:px-6 lg:col-span-5">
-          <p className="text-xl leading-[1.45] tracking-[-0.02em]">{project.description}</p>
-          <div className="flex flex-col gap-4 text-[15px] leading-[1.75] text-body">
-            {project.paragraphs.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-          </div>
-          {project.builtWithAgents && (
-            <p className="text-sm leading-[1.7] text-muted">
-              <span aria-hidden="true">{"// "}</span>
-              {t("built_with_agents")}
-            </p>
-          )}
-
-          <dl className="-mx-5 border-t border-line text-sm md:-mx-6">
-            {facts.map((fact) => (
-              <div key={fact.label} className="flex justify-between gap-6 border-b border-line px-5 py-3 md:px-6">
-                <dt className="text-muted">{fact.label}</dt>
-                <dd className="text-right">{fact.value}</dd>
+        <aside inert={isGalleryExpanded} className="flex min-w-0 flex-1 flex-col lg:overflow-hidden">
+          <div className="flex flex-1 flex-col border-t border-line lg:h-full lg:w-(--panel-width) lg:border-t-0 lg:border-l">
+            <div className="flex flex-1 flex-col gap-8 px-5 py-6 md:px-6 lg:scroll-fade lg:overflow-y-auto lg:pb-12">
+              <p className="text-xl leading-[1.45] tracking-[-0.02em]">{project.description}</p>
+              <div className="flex flex-col gap-4 text-[15px] leading-[1.75] text-body">
+                {project.paragraphs.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
               </div>
-            ))}
-          </dl>
+              {project.builtWithAgents && (
+                <p className="text-sm leading-[1.7] text-muted">
+                  <span aria-hidden="true">{"// "}</span>
+                  {t("built_with_agents")}
+                </p>
+              )}
+            </div>
 
-          <div className="mt-auto flex flex-wrap">
-            {project.url && (
-              <ButtonLink href={project.url} target="_blank" rel="noopener noreferrer">
-                {t("visit")} ↗
-              </ButtonLink>
-            )}
-            {project.github && (
-              <ButtonLink
-                href={project.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={cn(project.url && "-ml-px")}
-              >
-                {t("source")} ↗
-              </ButtonLink>
+            <dl className="border-t border-line text-sm">
+              {facts.map((fact) => (
+                <div key={fact.label} className="flex justify-between gap-6 border-b border-line px-5 py-3 md:px-6">
+                  <dt className="text-muted">{fact.label}</dt>
+                  <dd className="text-right">{fact.value}</dd>
+                </div>
+              ))}
+            </dl>
+
+            {actions.length > 0 && (
+              <div className="flex flex-col gap-px bg-line">
+                {actions.map((action) => (
+                  <a
+                    key={action.href}
+                    href={action.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={cn(
+                      cellVariants({ span: null, hover: "raise" }),
+                      "group flex h-14 items-center justify-between gap-4 px-5 text-base md:px-6",
+                    )}
+                  >
+                    <ScrambleText text={action.label} />
+                    <ArrowIcon />
+                  </a>
+                ))}
+              </div>
             )}
           </div>
-        </Cell>
-      </GridRow>
+        </aside>
+      </div>
     </div>
   );
 }

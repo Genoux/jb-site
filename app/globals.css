@@ -121,6 +121,13 @@
   }
 }
 
+/* A scroll area that ends in a fade instead of a hard cut, with a scrollbar drawn in the line colour. */
+@utility scroll-fade {
+  mask-image: linear-gradient(to bottom, black calc(100% - 3rem), transparent);
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line-strong) transparent;
+}
+
 @utility rise-in {
   animation: rise 900ms var(--ease-out-soft) both;
   animation-delay: calc(var(--rise-index, 0) * 45ms + 150ms);
