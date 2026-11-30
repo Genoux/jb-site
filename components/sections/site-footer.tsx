@@ -29,7 +29,7 @@ export function SiteFooter() {
   ] as const;
 
   return (
-    <footer aria-labelledby="contact-title" className="relative z-0 px-2 pt-6 pb-24 roomy:sticky roomy:bottom-0 sm:px-4 lg:px-6">
+    <footer aria-labelledby="contact-title" className="relative z-0 px-2 pt-6 pb-2 roomy:sticky roomy:bottom-0 roomy:pb-24 sm:px-4 sm:pb-4 lg:px-6">
       <FooterReveal>
         <GridFrame>
           <GridRow>
@@ -39,11 +39,11 @@ export function SiteFooter() {
               </h2>
             </Cell>
             <EmailButton className="group relative col-span-12 flex min-h-40 cursor-pointer flex-col justify-between gap-8 overflow-hidden bg-fg px-5 py-8 text-left text-bg transition-colors duration-200 ease-out-soft hover:bg-body focus-visible:outline-bg md:col-span-4 md:px-6">
-              <AsciiLogo name="email" className="text-[15px] text-bg/15 group-hover:text-bg/30" />
+              <AsciiLogo name="email" className="text-bg/15 group-hover:text-bg/30" />
               <MetaLabel className="relative text-bg/60">{t("email")}</MetaLabel>
               <span className="relative flex items-center justify-between gap-4">
                 <span className="font-pixel text-3xl group-hover:[--pixel-shape:20]">{t("email_action")}</span>
-                <ArrowIcon className="size-5 transition-transform duration-200 ease-out-soft group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <ArrowIcon />
               </span>
             </EmailButton>
           </GridRow>
@@ -51,13 +51,13 @@ export function SiteFooter() {
           <GridRow>
             {links.map((link) => (
               <a key={link.label} {...link.props} className={linkCellClassName}>
-                {link.logo && <AsciiLogo name={link.logo} className="text-[11px] lg:text-[15px]" />}
+                {link.logo && <AsciiLogo name={link.logo} />}
                 <MetaLabel className="relative">{link.label}</MetaLabel>
-                <span className="relative flex items-center gap-2 text-lg">
+                <span className="relative flex items-center justify-between gap-4 text-lg">
                   <ScrambleText text={link.value} />
                   <ArrowIcon
                     direction={link.direction}
-                    className="text-muted transition duration-200 ease-out-soft group-hover:text-fg"
+                    className="text-muted group-hover:text-fg"
                   />
                 </span>
               </a>
@@ -80,7 +80,7 @@ export function SiteFooter() {
               )}
             >
               {tFooter("top")}
-              <ArrowIcon direction="up" className="size-3.5 transition-transform duration-200 ease-out-soft group-hover:-translate-y-0.5" />
+              <ArrowIcon direction="up" className="size-3.5" />
             </a>
           </GridRow>
         </GridFrame>

@@ -7,6 +7,10 @@ export const SOCIAL_LINKS = {
   linkedin: { handle: "jhnbrry", href: "https://www.linkedin.com/in/jhnbrry/" },
 } as const;
 
+// Mirror Tailwind's md and lg breakpoints for code that has to branch on them in JS.
+export const MD_MEDIA_QUERY = "(width >= 48rem)";
+export const LG_MEDIA_QUERY = "(width >= 64rem)";
+
 export const RESUME_PATH = "/johnbarry-cv.pdf";
 
 export const HERO_PHOTO_CREDIT = "Jonny Gios / Unsplash";

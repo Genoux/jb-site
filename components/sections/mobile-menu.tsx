@@ -3,10 +3,9 @@
 import { useEffect } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { useTranslations } from "next-intl";
-import { SECTION_IDS } from "@/lib/site";
+import { MD_MEDIA_QUERY, SECTION_IDS } from "@/lib/site";
 import { LocaleSwitch } from "./locale-switch";
 
-const DESKTOP_MEDIA_QUERY = "(width >= 48rem)";
 const easeOutSoft = [0.22, 1, 0.36, 1] as const;
 
 type MobileMenuProps = {
@@ -20,7 +19,7 @@ export function MobileMenu({ id, isOpen, onClose }: MobileMenuProps) {
 
   useEffect(() => {
     if (!isOpen) return;
-    const desktopQuery = window.matchMedia(DESKTOP_MEDIA_QUERY);
+    const desktopQuery = window.matchMedia(MD_MEDIA_QUERY);
     const closeOnEscape = (event: KeyboardEvent) => event.key === "Escape" && onClose();
     document.documentElement.style.overflow = "hidden";
     window.addEventListener("keydown", closeOnEscape);

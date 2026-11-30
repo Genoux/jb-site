@@ -79,10 +79,15 @@
     "year": "Année",
     "category": "Catégorie",
     "stack": "Stack",
-    "visit": "Voir le projet",
-    "source": "Code source sur GitHub",
+    "visit": "Projet",
+    "source": "Code source",
     "built_with_agents": "Réalisé en dirigeant des agents de code IA. J’ai défini l’architecture, conçu l’interface et révisé chaque changement.",
-    "image_alt": "{title}, capture {index}"
+    "image_alt": "{title}, capture {index}",
+    "gallery": "Captures de {title}",
+    "expand": "Plein écran",
+    "collapse": "Quitter le plein écran",
+    "previous": "Image précédente",
+    "next": "Image suivante"
   },
   "about": {
     "title": "À propos",

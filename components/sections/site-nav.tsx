@@ -4,14 +4,12 @@ import { useCallback, useState, useSyncExternalStore } from "react";
 import { AnimatePresence, motion, MotionConfig } from "motion/react";
 import { useTranslations } from "next-intl";
 import { ScrambleText } from "@/components/ui";
-import { RESUME_PATH, SECTION_IDS } from "@/lib/site";
+import { MD_MEDIA_QUERY, RESUME_PATH, SECTION_IDS } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { LocaleSwitch } from "./locale-switch";
 import { MobileMenu } from "./mobile-menu";
 
 const FLOAT_AFTER_PX = 80;
-// Below md the bar holds only the name, CV and menu toggle, too little to be worth floating.
-const FLOAT_MEDIA_QUERY = "(width >= 48rem)";
 
 const subscribeToViewport = (onChange: () => void) => {
   window.addEventListener("scroll", onChange, { passive: true });
@@ -22,7 +20,8 @@ const subscribeToViewport = (onChange: () => void) => {
   };
 };
 
-const getIsFloating = () => window.scrollY > FLOAT_AFTER_PX && window.matchMedia(FLOAT_MEDIA_QUERY).matches;
+// Below md the bar holds only the name, CV and menu toggle, too little to be worth floating.
+const getIsFloating = () => window.scrollY > FLOAT_AFTER_PX && window.matchMedia(MD_MEDIA_QUERY).matches;
 
 const MOBILE_MENU_ID = "mobile-menu";
 
