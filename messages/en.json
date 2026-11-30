@@ -20,21 +20,44 @@
   },
   "intro": {
     "body": "Ten years across interactive media, museum installations and real-time systems. These days I build desktop tools: I frame the product, make the architecture and design calls, and ship.",
-    "profile": [
+    "skills_label": "Skills",
+    "skills": [
       {
-        "key": "skills",
-        "value": "UI/UX, React, Next.js, TypeScript, Vue, Node.js, PostgreSQL, Tailwind, Figma"
+        "group": "Design",
+        "items": [
+          "UI/UX",
+          "Figma"
+        ]
       },
       {
-        "key": "education",
-        "value": "BA, interactive media, UQAM"
+        "group": "Front-end",
+        "items": [
+          "React",
+          "Next.js",
+          "TypeScript",
+          "Vue",
+          "Tailwind"
+        ]
       },
       {
-        "key": "languages",
-        "value": "English, French"
+        "group": "Back-end",
+        "items": [
+          "Node.js",
+          "PostgreSQL"
+        ]
       }
     ],
-    "profile_label": "Profile"
+    "facts": [
+      {
+        "label": "Education",
+        "value": "BA, interactive media",
+        "detail": "UQAM"
+      },
+      {
+        "label": "Languages",
+        "value": "English, French"
+      }
+    ]
   },
   "work": {
     "title": "Work",
@@ -100,7 +123,7 @@
     "linkedin": "LinkedIn",
     "resume": "Résumé",
     "resume_action": "Download PDF",
-    "email_action": "Send an email"
+    "email_action": "Reach me"
   },
   "footer": {
     "copyright": "© {year} John Barry",

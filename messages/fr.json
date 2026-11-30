@@ -20,21 +20,44 @@
   },
   "intro": {
     "body": "Dix ans entre médias interactifs, installations muséales et systèmes en temps réel. Aujourd’hui, je crée des outils de bureau : je cadre le produit, je prends les décisions d’architecture et de design, et je livre.",
-    "profile": [
+    "skills_label": "Compétences",
+    "skills": [
       {
-        "key": "compétences",
-        "value": "UI/UX, React, Next.js, TypeScript, Vue, Node.js, PostgreSQL, Tailwind, Figma"
+        "group": "Design",
+        "items": [
+          "UI/UX",
+          "Figma"
+        ]
       },
       {
-        "key": "formation",
-        "value": "Baccalauréat en médias interactifs, UQAM"
+        "group": "Front-end",
+        "items": [
+          "React",
+          "Next.js",
+          "TypeScript",
+          "Vue",
+          "Tailwind"
+        ]
       },
       {
-        "key": "langues",
-        "value": "Français, anglais"
+        "group": "Back-end",
+        "items": [
+          "Node.js",
+          "PostgreSQL"
+        ]
       }
     ],
-    "profile_label": "Profil"
+    "facts": [
+      {
+        "label": "Formation",
+        "value": "Bac en médias interactifs",
+        "detail": "UQAM"
+      },
+      {
+        "label": "Langues",
+        "value": "Français, anglais"
+      }
+    ]
   },
   "work": {
     "title": "Travaux",
@@ -100,7 +123,7 @@
     "linkedin": "LinkedIn",
     "resume": "CV",
     "resume_action": "Télécharger le PDF",
-    "email_action": "Envoyer un courriel"
+    "email_action": "Me joindre"
   },
   "footer": {
     "copyright": "© {year} John Barry",

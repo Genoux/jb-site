@@ -1,0 +1,27 @@
+import { ASCII_LOGOS } from "@/lib/ascii-logos";
+import { cn } from "@/lib/utils";
+
+type AsciiLogoProps = {
+  name: keyof typeof ASCII_LOGOS;
+  className?: string;
+};
+
+/**
+ * Bleeds off the top-right corner of its container (which must be `relative overflow-hidden` and a
+ * `group`) and fades toward the content. leading-[1.2] squares Geist Mono's cell so the art keeps its
+ * proportions; size it with a text-[…] class.
+ */
+export function AsciiLogo({ name, className }: AsciiLogoProps) {
+  return (
+    <pre
+      aria-hidden="true"
+      className={cn(
+        "pointer-events-none absolute -top-10 -right-10 leading-[1.2] text-line-strong transition-colors duration-300 ease-out-soft group-hover:text-body",
+        "[mask-image:linear-gradient(to_bottom_left,black_35%,transparent_95%)]",
+        className,
+      )}
+    >
+      {ASCII_LOGOS[name]}
+    </pre>
+  );
+}

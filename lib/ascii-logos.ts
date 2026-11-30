@@ -1,4 +1,5 @@
-// Generated from the Simple Icons marks (CC0), rasterised to 26x13 and mapped onto a 10-step character ramp.
+// Generated from the Simple Icons marks (CC0) and an "@" set in Noto Sans Bold, rasterised to 26x13
+// and mapped onto a 10-step character ramp.
 export const ASCII_LOGOS = {
   github: [
     "      .-+*#%%%%#*+-.",
@@ -29,5 +30,20 @@ export const ASCII_LOGOS = {
     "@@@%.  -@@:  :%@@@-  .%@@@",
     "@@@@%%%%@@%%%%@@@@%%%%@@@@",
     "#@@@@@@@@@@@@@@@@@@@@@@@@#",
+  ].join("\n"),
+  email: [
+    "        :-+**##*+=-.",
+    "     :+%@@@%%%%%@@@%*-",
+    "   :*@@%+-..    .:=#@@#:",
+    "  -@@@=.  :=++++=-: =@@@-",
+    " -@@@-  =%@@@%%@@@%  =@@%.",
+    " #@@+  *@@%-.  *@@#  .%@@-",
+    ":@@@: :@@@-    *@@*   %@@-",
+    "-@@%. -@@@:    %@@*  :@@%.",
+    ":@@@: .%@@#:.:*@@@#::#@@=",
+    " #@@*  :#@@@@@@*+%@@@@%=",
+    " :%@@*.  .-==-.  .-=-:",
+    "  .*@@%*-:.. ...:-==",
+    "    -*###*+++++***#+",
   ].join("\n"),
 } as const;

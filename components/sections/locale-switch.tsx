@@ -8,14 +8,15 @@ import { cn } from "@/lib/utils";
 type LocaleSwitchProps = {
   label: string;
   linkClassName: string;
+  className?: string;
 };
 
-export function LocaleSwitch({ label, linkClassName }: LocaleSwitchProps) {
+export function LocaleSwitch({ label, linkClassName, className }: LocaleSwitchProps) {
   const activeLocale = useLocale();
   const pathname = usePathname();
 
   return (
-    <div role="group" aria-label={label} className="contents">
+    <div role="group" aria-label={label} className={cn("flex", className)}>
       {routing.locales.map((locale) => (
         <Link
           key={locale}
@@ -25,7 +26,7 @@ export function LocaleSwitch({ label, linkClassName }: LocaleSwitchProps) {
           aria-current={locale === activeLocale ? "true" : undefined}
           className={cn(
             linkClassName,
-            "col-span-2 justify-center uppercase md:col-span-1",
+            "flex-1 justify-center uppercase",
             locale === activeLocale && "text-fg underline decoration-1 underline-offset-[6px]",
           )}
         >
