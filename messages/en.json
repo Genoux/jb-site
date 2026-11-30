@@ -128,8 +128,8 @@
     "email": "Email",
     "github": "GitHub",
     "linkedin": "LinkedIn",
-    "resume": "Résumé",
-    "resume_action": "Download PDF",
+    "resume": "Download",
+    "resume_action": "Résumé",
     "email_action": "Reach me"
   },
   "footer": {

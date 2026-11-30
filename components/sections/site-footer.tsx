@@ -1,16 +1,12 @@
 import { useTranslations } from "next-intl";
-import { Cell, cellVariants, GridFrame, GridRow } from "@/components/grid";
-import { ArrowIcon, AsciiLogo, MetaLabel, ScrambleText } from "@/components/ui";
+import { Cell, cellVariants, GridFrame, GridRow, LinkCell } from "@/components/grid";
+import { ArrowIcon, AsciiLogo, MetaLabel } from "@/components/ui";
 import { HERO_PHOTO_CREDIT, RESUME_PATH, SOCIAL_LINKS } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { EmailButton } from "./email-button";
 import { FooterReveal } from "./footer-reveal";
 
 const externalLinkProps = { target: "_blank", rel: "noopener noreferrer" } as const;
-const linkCellClassName = cn(
-  cellVariants({ span: null, hover: "raise" }),
-  "group relative col-span-12 flex min-h-32 md:col-span-4 flex-col md:min-h-44 justify-between gap-6 overflow-hidden px-5 py-5 md:px-6",
-);
 const creditCellClassName = "flex h-14 items-center px-5 text-sm text-muted md:px-6";
 
 /**
@@ -23,8 +19,8 @@ export function SiteFooter() {
   const tFooter = useTranslations("footer");
 
   const links = [
-    { label: t("github"), value: SOCIAL_LINKS.github.handle, logo: "github", direction: "up-right", props: { href: SOCIAL_LINKS.github.href, ...externalLinkProps } },
-    { label: t("linkedin"), value: SOCIAL_LINKS.linkedin.handle, logo: "linkedin", direction: "up-right", props: { href: SOCIAL_LINKS.linkedin.href, ...externalLinkProps } },
+    { label: t("github"), value: SOCIAL_LINKS.github.handle, logo: "github", direction: "up-right", isPairedOnMobile: true, props: { href: SOCIAL_LINKS.github.href, ...externalLinkProps } },
+    { label: t("linkedin"), value: SOCIAL_LINKS.linkedin.handle, logo: "linkedin", direction: "up-right", isPairedOnMobile: true, props: { href: SOCIAL_LINKS.linkedin.href, ...externalLinkProps } },
     { label: t("resume"), value: t("resume_action"), logo: null, direction: "down", props: { href: RESUME_PATH, download: true } },
   ] as const;
 
@@ -49,18 +45,8 @@ export function SiteFooter() {
           </GridRow>
 
           <GridRow>
-            {links.map((link) => (
-              <a key={link.label} {...link.props} className={linkCellClassName}>
-                {link.logo && <AsciiLogo name={link.logo} />}
-                <MetaLabel className="relative">{link.label}</MetaLabel>
-                <span className="relative flex items-center justify-between gap-4 text-lg">
-                  <ScrambleText text={link.value} />
-                  <ArrowIcon
-                    direction={link.direction}
-                    className="text-muted group-hover:text-fg"
-                  />
-                </span>
-              </a>
+            {links.map(({ props, ...link }) => (
+              <LinkCell key={link.label} {...link} {...props} />
             ))}
           </GridRow>
 

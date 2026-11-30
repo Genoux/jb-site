@@ -128,8 +128,8 @@
     "email": "Courriel",
     "github": "GitHub",
     "linkedin": "LinkedIn",
-    "resume": "CV",
-    "resume_action": "Télécharger le PDF",
+    "resume": "Télécharger",
+    "resume_action": "Curriculum vitæ",
     "email_action": "Me joindre"
   },
   "footer": {
