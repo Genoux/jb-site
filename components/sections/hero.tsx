@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Cell, GridRow } from "@/components/grid";
-import { ButtonLink, MetaLabel, ParallaxLayer, RiseMask } from "@/components/ui";
+import { ArrowIcon, ButtonLink, MetaLabel, ParallaxLayer, RiseMask } from "@/components/ui";
 import heroPhoto from "@/public/images/hero-storm.jpg";
 
 export function Hero() {
@@ -49,9 +49,11 @@ export function Hero() {
               <div className="grid grid-cols-2 sm:flex">
                 <ButtonLink href="#work" className="min-w-0 sm:min-w-44">
                   {t("cta_work")}
+                  <ArrowIcon direction="down" className="size-4" />
                 </ButtonLink>
                 <ButtonLink href="#contact" className="-ml-px min-w-0 sm:min-w-44">
                   {t("cta_contact")}
+                  <ArrowIcon direction="down" className="size-4" />
                 </ButtonLink>
               </div>
             </RiseMask>

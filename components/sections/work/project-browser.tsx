@@ -50,21 +50,19 @@ export function ProjectBrowser({ projects }: { projects: Project[] }) {
             rel="noopener noreferrer"
             className="group relative flex min-h-56 flex-1 flex-col justify-between gap-10 overflow-hidden px-5 py-6 transition-colors duration-200 ease-out-soft hover:bg-cell-raised md:px-8 md:py-8"
           >
-            <AsciiLogo name="github" className="text-[19px]" />
+            <AsciiLogo name="github" />
             <MetaLabel className="relative">{tContact("github")}</MetaLabel>
             <span className="relative flex items-end justify-between gap-6">
               <ScrollReveal className="flex flex-col gap-1">
                 <span className="font-pixel text-2xl group-hover:[--pixel-shape:20] md:text-[1.75rem]">{t("more_title")}</span>
                 <span className="text-sm text-body">{displayUrl(SOCIAL_LINKS.github.href)}</span>
               </ScrollReveal>
-              <span className="flex size-11 shrink-0 items-center justify-center border border-line-strong bg-cell transition-colors duration-200 ease-out-soft group-hover:border-fg group-hover:bg-cell-raised">
-                <ArrowIcon className="transition-transform duration-200 ease-out-soft group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </span>
+              <ArrowIcon />
             </span>
           </a>
         </Cell>
 
-        <Cell className="hidden lg:col-span-5 lg:flex">
+        <Cell texture="lattice" className="hidden lg:col-span-5 lg:flex">
           <ProjectPreview project={previewedProject} />
         </Cell>
       </GridRow>

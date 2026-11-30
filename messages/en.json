@@ -79,10 +79,15 @@
     "year": "Year",
     "category": "Category",
     "stack": "Stack",
-    "visit": "Visit project",
-    "source": "Source on GitHub",
+    "visit": "Project",
+    "source": "Source code",
     "built_with_agents": "Built by directing AI coding agents. I set the architecture, designed the interface and reviewed every change.",
-    "image_alt": "{title}, screenshot {index}"
+    "image_alt": "{title}, screenshot {index}",
+    "gallery": "{title} screenshots",
+    "expand": "Full screen",
+    "collapse": "Exit full screen",
+    "previous": "Previous image",
+    "next": "Next image"
   },
   "about": {
     "title": "About",
