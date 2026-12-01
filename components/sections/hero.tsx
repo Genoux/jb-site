@@ -10,7 +10,8 @@ export function Hero() {
 
   return (
     <GridRow id="top">
-      <Cell className="h-[min(720px,86svh)] overflow-hidden bg-bg">
+      {/* The nav rests over the top of this cell, so the cell is taller by the nav's height and its content starts below it. */}
+      <Cell className="h-[calc(min(720px,86svh)+66px)] overflow-hidden bg-bg">
         <ParallaxLayer>
           <Image
             src={heroPhoto}
@@ -32,7 +33,7 @@ export function Hero() {
         />
         <div aria-hidden="true" className="film-grain absolute inset-0" />
 
-        <div className="relative z-10 flex h-full flex-col justify-between px-5 py-6 md:px-8 md:pb-10">
+        <div className="relative z-10 flex h-full flex-col justify-between px-5 pt-[90px] pb-6 md:px-8 md:pb-10">
           <MetaLabel>
             <RiseMask index={0}>{t("role")}</RiseMask>
           </MetaLabel>
