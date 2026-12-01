@@ -1,31 +1,57 @@
 "use client";
 
-import { useCallback, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { AnimatePresence, motion, MotionConfig } from "motion/react";
 import { useTranslations } from "next-intl";
-import { ScrambleText } from "@/components/ui";
+import { BrandLogo, ScrambleText } from "@/components/ui";
 import { MD_MEDIA_QUERY, RESUME_PATH, SECTION_IDS } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { LocaleSwitch } from "./locale-switch";
 import { MobileMenu } from "./mobile-menu";
 
-const FLOAT_AFTER_PX = 80;
-
-const subscribeToViewport = (onChange: () => void) => {
-  window.addEventListener("scroll", onChange, { passive: true });
-  window.addEventListener("resize", onChange);
-  return () => {
-    window.removeEventListener("scroll", onChange);
-    window.removeEventListener("resize", onChange);
-  };
-};
-
-// Below md the bar holds only the name, CV and menu toggle, too little to be worth floating.
-const getIsFloating = () => window.scrollY > FLOAT_AFTER_PX && window.matchMedia(MD_MEDIA_QUERY).matches;
-
 const MOBILE_MENU_ID = "mobile-menu";
 
-const layoutTransition = { type: "spring", stiffness: 380, damping: 38 } as const;
+const layoutTransition = { type: "spring", stiffness: 520, damping: 46 } as const;
+const COMPACT_AFTER_PX = 4;
+// Expanding only at the very top waited on the slow tail of a momentum scroll, so the way back opens earlier,
+// while the hero's top still sits under the bar.
+const EXPAND_BELOW_PX = 48;
+
+// Between the two thresholds the state follows the scroll direction, so it is stepped on each scroll and only read
+// in render: a snapshot that changed between React's reads would loop forever.
+let isCompactNow = false;
+let lastScrollY = 0;
+
+// Below md the bar holds only the name, CV and menu toggle, too little to be worth compacting.
+const updateIsCompact = () => {
+  const offset = window.scrollY;
+  const isInBetween = offset > COMPACT_AFTER_PX && offset < EXPAND_BELOW_PX;
+  const isScrollingDown = offset > lastScrollY;
+  const isScrollingUp = offset < lastScrollY;
+  const wantsCompact = isInBetween
+    ? isScrollingDown || (isCompactNow && !isScrollingUp)
+    : offset >= EXPAND_BELOW_PX;
+  isCompactNow = wantsCompact && window.matchMedia(MD_MEDIA_QUERY).matches;
+  lastScrollY = offset;
+};
+
+const getIsCompact = () => isCompactNow;
+
+const instantTransition = { duration: 0 } as const;
+
+const subscribeToViewport = (onChange: () => void) => {
+  const handleChange = () => {
+    updateIsCompact();
+    onChange();
+  };
+  updateIsCompact();
+  window.addEventListener("scroll", handleChange, { passive: true });
+  window.addEventListener("resize", handleChange);
+  return () => {
+    window.removeEventListener("scroll", handleChange);
+    window.removeEventListener("resize", handleChange);
+  };
+};
 
 const itemClassName = "flex items-center whitespace-nowrap border-l border-line text-sm";
 const linkClassName = cn(
@@ -34,34 +60,63 @@ const linkClassName = cn(
 );
 
 /**
- * At the top the nav spans the frame like a grid row; once the page scrolls it shrinks into a floating
- * bar and spreads back on return. Motion's layout animation interpolates between the two layouts.
- * The header keeps a fixed height in flow, so the page below never shifts while the nav transforms.
- * It lives outside the content layer, so at rest it paints its own fill or the sticky footer behind
- * the page would show through its gutter.
- * Its fill stays 90% opaque because backdrop-filter does not render in every browser.
+ * Pinned over the page rather than given a slot of its own: at rest it lies on the top edge of the hero, which is
+ * taller by the nav's height to hold it, so the full bar always grows back over the hero and never over an empty
+ * band. Scrolling compacts it into a floating bar straight away. The header around it is a click-through frame
+ * that only positions the bar in the page gutter.
+ * The floating fill stays 90% opaque because backdrop-filter does not render in every browser.
  */
 export function SiteNav() {
   const t = useTranslations("nav");
-  const isFloating = useSyncExternalStore(subscribeToViewport, getIsFloating, () => false);
-  const bottomRadius = isFloating ? 4 : 0;
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const closeMenu = useCallback(() => setIsMenuOpen(false), []);
+  const isCompact = useSyncExternalStore(subscribeToViewport, getIsCompact, () => false);
+  const [isSettled, setIsSettled] = useState(false);
+  const navRef = useRef<HTMLElement>(null);
+
+  // Centred, the floating bar's text-sized width leaves it on a fraction of a pixel, which blurs the dot mark;
+  // once a layout animation ends the bar is nudged so the mark sits on whole pixels.
+  const snapToPixelGrid = useCallback(() => {
+    const nav = navRef.current;
+    const logo = nav?.querySelector("[data-brand-logo]");
+    if (!nav || !logo) return;
+    nav.style.removeProperty("translate");
+    const { x } = logo.getBoundingClientRect();
+    nav.style.translate = `${Math.round(x) - x}px 0`;
+  }, []);
+
+  // A reload restores the scroll position on the browser's own schedule, sometimes after load. Until the reader
+  // first scrolls, taps or types, every change is that restoration, so the bar snaps to where the page is instead of
+  // animating out of the full bar the server rendered.
+  useEffect(() => {
+    const inputEvents = ["wheel", "touchstart", "pointerdown", "keydown"] as const;
+    const settle = () => {
+      setIsSettled(true);
+      inputEvents.forEach((type) => window.removeEventListener(type, settle));
+    };
+    inputEvents.forEach((type) => window.addEventListener(type, settle, { passive: true }));
+    return () => inputEvents.forEach((type) => window.removeEventListener(type, settle));
+  }, []);
+  // A snapped change runs no layout animation, so nothing reports its end; snap once its layout has landed.
+  useEffect(() => {
+    if (isSettled) return;
+    const frame = requestAnimationFrame(snapToPixelGrid);
+    return () => cancelAnimationFrame(frame);
+  }, [isCompact, isSettled, snapToPixelGrid]);
+  const bottomRadius = isCompact ? 4 : 0;
 
   return (
-    <MotionConfig reducedMotion="user" transition={layoutTransition}>
-      <header
-        className={cn(
-          "sticky top-0 z-30 box-content flex h-[66px] items-start justify-center px-2 pt-2 sm:px-4 sm:pt-4 lg:px-6 lg:pt-6",
-          !isFloating && "bg-bg",
-        )}
-      >
+    <MotionConfig reducedMotion="user" transition={isSettled ? layoutTransition : instantTransition}>
+      <header className="pointer-events-none fixed inset-x-0 top-0 z-30 flex justify-center px-2 pt-2 sm:px-4 sm:pt-4 lg:px-6 lg:pt-6">
         <motion.nav
           layout
+          onLayoutAnimationStart={() => navRef.current?.style.removeProperty("translate")}
+          onLayoutAnimationComplete={snapToPixelGrid}
+          ref={navRef}
           style={{ borderTopLeftRadius: 4, borderTopRightRadius: 4, borderBottomLeftRadius: bottomRadius, borderBottomRightRadius: bottomRadius }}
           className={cn(
-            "flex overflow-hidden border border-line transition-colors duration-300 ease-out-soft",
-            isFloating
+            "pointer-events-auto flex overflow-hidden border border-line transition-colors duration-300 ease-out-soft",
+            isCompact
               ? "h-12 bg-cell/90 shadow-[0_12px_32px_-12px_rgb(0_0_0/0.8)] backdrop-blur-xl"
               : "h-[66px] w-full bg-cell",
           )}
@@ -72,11 +127,13 @@ export function SiteNav() {
             aria-label={t("home")}
             className={cn(
               linkClassName,
-              "border-l-0 font-pixel text-fg hover:[--pixel-shape:20]",
-              isFloating ? "px-4 text-lg" : "flex-[3] px-4 text-xl md:px-6 lg:flex-[2]",
+              "overflow-hidden border-l-0 text-fg",
+              isCompact ? "shrink-0 px-3" : "flex-[3] px-4 md:flex-none md:px-6",
             )}
           >
-            <motion.span layout="position">John Barry</motion.span>
+            <motion.span layout="position">
+              <BrandLogo isCompact={isCompact} isInstant={!isSettled} />
+            </motion.span>
           </motion.a>
 
           {SECTION_IDS.map((sectionId) => (
@@ -84,7 +141,7 @@ export function SiteNav() {
               key={sectionId}
               layout
               href={`#${sectionId}`}
-              className={cn(linkClassName, "hidden justify-center md:flex", isFloating ? "px-4" : "flex-1 px-4")}
+              className={cn(linkClassName, "hidden justify-center md:flex", isCompact ? "px-4" : "flex-1 px-4")}
             >
               <motion.span layout="position">
                 <ScrambleText text={t(sectionId)} />
@@ -92,32 +149,24 @@ export function SiteNav() {
             </motion.a>
           ))}
 
+          {/* An empty cell keeps the full bar on the page grid; compact, it is the only thing that goes. */}
           <AnimatePresence initial={false} mode="popLayout">
-            {!isFloating && (
+            {!isCompact && (
               <motion.div
-                key="location"
+                key="spacer"
                 layout
+                aria-hidden="true"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                className={cn(itemClassName, "hidden flex-[3] px-6 text-muted lg:flex")}
-              >
-                <span className="truncate">{t("location")}</span>
-              </motion.div>
-            )}
-            {!isFloating && (
-              <motion.div
-                key="locale"
-                layout
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                className="hidden flex-[2] md:flex"
-              >
-                <LocaleSwitch label={t("language")} linkClassName={linkClassName} className="w-full" />
-              </motion.div>
+                className={cn(itemClassName, "hidden flex-[3] lg:flex")}
+              />
             )}
           </AnimatePresence>
+
+          <motion.div layout className={cn("hidden md:flex", isCompact ? "w-28" : "flex-[2]")}>
+            <LocaleSwitch label={t("language")} linkClassName={linkClassName} className="w-full" />
+          </motion.div>
 
           <motion.a
             layout
@@ -126,7 +175,7 @@ export function SiteNav() {
             className={cn(
               itemClassName,
               "justify-center bg-fg font-medium text-bg transition-colors duration-200 ease-out-soft hover:bg-body",
-              isFloating ? "px-4" : "flex-[2] px-4",
+              isCompact ? "px-4" : "flex-[2] px-4",
             )}
           >
             <motion.span layout="position">
