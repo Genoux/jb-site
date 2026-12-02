@@ -1,5 +1,6 @@
 "use client";
 
+import { motion } from "motion/react";
 import { useLocale } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
@@ -30,7 +31,8 @@ export function LocaleSwitch({ label, linkClassName, className }: LocaleSwitchPr
             locale === activeLocale && "text-fg underline decoration-1 underline-offset-[6px]",
           )}
         >
-          {locale}
+          {/* Counter-scaled while a layout animation resizes the nav, so the label never squashes. */}
+          <motion.span layout="position">{locale}</motion.span>
         </Link>
       ))}
     </div>

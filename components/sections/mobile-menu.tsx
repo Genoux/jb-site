@@ -36,11 +36,16 @@ export function MobileMenu({ id, isOpen, onClose }: MobileMenuProps) {
       {isOpen && (
         <motion.div
           id={id}
+          // The sticky nav sits lower at the top of the page than once stuck; scroll is locked while the menu is
+          // open, so its bottom edge, read once on open, holds.
+          ref={(menu) => {
+            if (menu?.parentElement) menu.style.top = `${menu.parentElement.getBoundingClientRect().bottom}px`;
+          }}
           initial={{ clipPath: "inset(0 0 100% 0)" }}
           animate={{ clipPath: "inset(0 0 0% 0)" }}
           exit={{ clipPath: "inset(0 0 100% 0)" }}
           transition={{ duration: 0.45, ease: easeOutSoft }}
-          className="fixed inset-x-0 top-[74px] bottom-0 bg-bg px-2 pb-2 sm:top-[82px] sm:px-4 sm:pb-4 md:hidden"
+          className="pointer-events-auto fixed inset-x-0 bottom-0 bg-bg px-2 pb-2 sm:px-4 sm:pb-4 md:hidden"
         >
           <nav
             aria-label={t("menu")}

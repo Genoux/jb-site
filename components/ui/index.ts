@@ -1,5 +1,6 @@
 export { ArrowIcon } from "./arrow-icon";
 export { AsciiLogo } from "./ascii-logo";
+export { BrandLogo } from "./brand-logo";
 export { BottomBlur } from "./bottom-blur";
 export { ButtonLink } from "./button-link";
 export { MetaLabel } from "./meta-label";
