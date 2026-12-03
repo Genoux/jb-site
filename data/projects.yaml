@@ -28,6 +28,7 @@
     - /projects/offhand/01.png
     - /projects/offhand/02.png
     - /projects/offhand/03.png
+    - /projects/offhand/04.png
 
 - id: overview
   year: 2026
@@ -52,6 +53,11 @@
   github: https://github.com/Genoux/overview
   images:
     - /projects/overview/01.png
+    - /projects/overview/02.png
+    - /projects/overview/03.png
+    - /projects/overview/04.png
+    - /projects/overview/05.png
+    - /projects/overview/06.png
 
 - id: squiggle
   year: 2026
