@@ -1,8 +1,6 @@
 import { Cell, GridFrame, GridRow, LatticeSpotlight, LinkCell } from "@/components/grid";
 import { MetaLabel, StatusDot } from "@/components/ui";
-import { RESUME_PATH, SOCIAL_LINKS } from "@/lib/site";
-
-const externalLinkProps = { target: "_blank", rel: "noopener noreferrer" } as const;
+import { EXTERNAL_LINK_PROPS, RESUME_PATH, SOCIAL_LINKS } from "@/lib/site";
 
 // Outside the locale routes, so the copy is written in both languages instead of coming from messages.
 export default function Maintenance() {
@@ -25,9 +23,9 @@ export default function Maintenance() {
           </Cell>
         </GridRow>
         <GridRow>
-          <LinkCell label="GitHub" value={SOCIAL_LINKS.github.handle} logo="github" isPairedOnMobile href={SOCIAL_LINKS.github.href} {...externalLinkProps} />
-          <LinkCell label="LinkedIn" value={SOCIAL_LINKS.linkedin.handle} logo="linkedin" isPairedOnMobile href={SOCIAL_LINKS.linkedin.href} {...externalLinkProps} />
-          <LinkCell label="Télécharger" value="Curriculum vitæ" direction="down" href={RESUME_PATH} download />
+          <LinkCell label="GitHub" value={SOCIAL_LINKS.github.handle} logo="github" isPairedOnMobile href={SOCIAL_LINKS.github.href} {...EXTERNAL_LINK_PROPS} />
+          <LinkCell label="LinkedIn" value={SOCIAL_LINKS.linkedin.handle} logo="linkedin" isPairedOnMobile href={SOCIAL_LINKS.linkedin.href} {...EXTERNAL_LINK_PROPS} />
+          <LinkCell label="CV" value="Curriculum vitæ" href={RESUME_PATH} {...EXTERNAL_LINK_PROPS} />
         </GridRow>
       </GridFrame>
     </div>

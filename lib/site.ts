@@ -13,6 +13,8 @@ export const LG_MEDIA_QUERY = "(width >= 64rem)";
 
 export const RESUME_PATH = "/johnbarry-cv.pdf";
 
+export const EXTERNAL_LINK_PROPS = { target: "_blank", rel: "noopener noreferrer" } as const;
+
 export const HERO_PHOTO_CREDIT = "Jonny Gios / Unsplash";
 
 // Split so the address never appears whole in the served HTML, which keeps it out of naive scrapers.

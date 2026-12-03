@@ -1,12 +1,11 @@
 import { useTranslations } from "next-intl";
 import { Cell, cellVariants, GridFrame, GridRow, LinkCell } from "@/components/grid";
 import { ArrowIcon, AsciiLogo, MetaLabel } from "@/components/ui";
-import { HERO_PHOTO_CREDIT, RESUME_PATH, SOCIAL_LINKS } from "@/lib/site";
+import { EXTERNAL_LINK_PROPS, HERO_PHOTO_CREDIT, RESUME_PATH, SOCIAL_LINKS } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { EmailButton } from "./email-button";
 import { FooterReveal } from "./footer-reveal";
 
-const externalLinkProps = { target: "_blank", rel: "noopener noreferrer" } as const;
 const creditCellClassName = "flex h-14 items-center px-5 text-sm text-muted md:px-6";
 
 /**
@@ -19,9 +18,9 @@ export function SiteFooter() {
   const tFooter = useTranslations("footer");
 
   const links = [
-    { label: t("github"), value: SOCIAL_LINKS.github.handle, logo: "github", direction: "up-right", isPairedOnMobile: true, props: { href: SOCIAL_LINKS.github.href, ...externalLinkProps } },
-    { label: t("linkedin"), value: SOCIAL_LINKS.linkedin.handle, logo: "linkedin", direction: "up-right", isPairedOnMobile: true, props: { href: SOCIAL_LINKS.linkedin.href, ...externalLinkProps } },
-    { label: t("resume"), value: t("resume_action"), logo: null, direction: "down", props: { href: RESUME_PATH, download: true } },
+    { label: t("github"), value: SOCIAL_LINKS.github.handle, logo: "github", direction: "up-right", isPairedOnMobile: true, props: { href: SOCIAL_LINKS.github.href, ...EXTERNAL_LINK_PROPS } },
+    { label: t("linkedin"), value: SOCIAL_LINKS.linkedin.handle, logo: "linkedin", direction: "up-right", isPairedOnMobile: true, props: { href: SOCIAL_LINKS.linkedin.href, ...EXTERNAL_LINK_PROPS } },
+    { label: t("resume"), value: t("resume_action"), logo: null, props: { href: RESUME_PATH, ...EXTERNAL_LINK_PROPS } },
   ] as const;
 
   return (
