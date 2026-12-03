@@ -1,14 +1,14 @@
 {
   "metadata": {
     "title": "John Barry — Creative technologist",
-    "description": "John Barry designs and builds software from the interface down to the hardware: desktop tools, real-time systems and interactive installations. Based in Montréal."
+    "description": "John Barry, creative technologist in Montréal. Desktop tools, real-time systems and interactive installations, from the interface to the hardware."
   },
   "nav": {
     "home": "John Barry, back to top",
     "work": "Work",
     "about": "About",
     "contact": "Contact",
-    "resume": "Download CV",
+    "resume": "Résumé",
     "resume_short": "CV",
     "menu": "Menu",
     "language": "Language",
@@ -94,7 +94,7 @@
     "meta": "Montréal, QC",
     "how_label": "How I work",
     "how_lead": "I shape the product, design the interface and build it until it ships.",
-    "how_body": "My background is interactive media: museum installations, real-time systems and hardware. Recently I build desktop tools by directing AI coding agents end to end. I frame the problem, make the architecture and design calls, and review every change. Each project says plainly how it was built.",
+    "how_body": "My background is interactive media: museum installations, real-time systems and hardware. Now I build desktop tools by directing AI coding agents end to end, and I review every change. Each project says plainly how it was built.",
     "timeline_label": "Timeline",
     "timeline": [
       {
@@ -107,10 +107,10 @@
         "years": "2018–2019",
         "company": "Simbioz",
         "role": "Multimedia integrator",
-        "text": "Interactive museum apps: STROF i23 for Parks Canada and an interactive aquarium for the Muskoka Discovery Centre."
+        "text": "Built museum apps: STROF i23 for Parks Canada and a virtual aquarium for the Muskoka Discovery Centre."
       },
       {
-        "years": "2019–2020",
+        "years": "2019–2021",
         "company": "Nanomonx",
         "role": "UI/UX designer",
         "text": "Designed the teacher interface of La Constellation de l'Ours, an educational web app for young writers."
@@ -119,7 +119,7 @@
         "years": "2021–now",
         "company": "Fieldtrip",
         "role": "Full-stack developer",
-        "text": "Design and build of internal web tools for the agency, plus site maintenance and automations."
+        "text": "Design and build internal web tools for the agency, plus site maintenance and automations."
       }
     ]
   },
@@ -128,7 +128,7 @@
     "email": "Email",
     "github": "GitHub",
     "linkedin": "LinkedIn",
-    "resume": "Download",
+    "resume": "CV",
     "resume_action": "Résumé",
     "email_action": "Reach me"
   },

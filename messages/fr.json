@@ -1,14 +1,14 @@
 {
   "metadata": {
     "title": "John Barry — Technologue créatif",
-    "description": "John Barry conçoit et développe des logiciels, de l’interface jusqu’au matériel : outils de bureau, systèmes en temps réel et installations interactives. Basé à Montréal."
+    "description": "John Barry, technologue créatif à Montréal. Outils de bureau, systèmes en temps réel et installations interactives, de l’interface au matériel."
   },
   "nav": {
     "home": "John Barry, retour en haut",
     "work": "Travaux",
     "about": "À propos",
     "contact": "Contact",
-    "resume": "Télécharger le CV",
+    "resume": "Curriculum vitæ",
     "resume_short": "CV",
     "menu": "Menu",
     "language": "Langue",
@@ -17,7 +17,7 @@
   "hero": {
     "role": "Technologue créatif / Montréal",
     "tagline": "Je conçois et je développe des logiciels, de l’interface jusqu’au matériel.",
-    "cta_work": "Les projets",
+    "cta_work": "Voir les projets",
     "cta_contact": "Me joindre"
   },
   "intro": {
@@ -78,7 +78,7 @@
     "close": "Fermer",
     "year": "Année",
     "category": "Catégorie",
-    "stack": "Stack",
+    "stack": "Technologies",
     "visit": "Projet",
     "source": "Code source",
     "built_with_agents": "Réalisé en dirigeant des agents de code IA. J’ai défini l’architecture, conçu l’interface et révisé chaque changement.",
@@ -93,8 +93,8 @@
     "title": "À propos",
     "meta": "Montréal, QC",
     "how_label": "Ma façon de travailler",
-    "how_lead": "Je façonne le produit, je conçois l’interface et je la construis jusqu’à la livraison.",
-    "how_body": "Je viens des médias interactifs : installations muséales, systèmes en temps réel et matériel. Récemment, je crée des outils de bureau en dirigeant des agents de code IA de bout en bout. Je cadre le problème, je prends les décisions d’architecture et de design, et je révise chaque changement. Chaque projet indique clairement comment il a été réalisé.",
+    "how_lead": "Je façonne le produit, je conçois l’interface et je le développe jusqu’à la livraison.",
+    "how_body": "Je viens des médias interactifs : installations muséales, systèmes en temps réel et matériel. Aujourd’hui, je crée des outils de bureau en dirigeant des agents de code IA de bout en bout, et je révise chaque changement. Chaque projet indique clairement comment il a été réalisé.",
     "timeline_label": "Parcours",
     "timeline": [
       {
@@ -110,16 +110,16 @@
         "text": "Applications interactives pour musées : STROF i23 pour Parcs Canada et un aquarium interactif pour le Centre de découverte de Muskoka."
       },
       {
-        "years": "2019–2020",
+        "years": "2019–2021",
         "company": "Nanomonx",
         "role": "Designer UI/UX",
-        "text": "Conception de l'interface enseignante de La Constellation de l'Ours, une application web éducative pour les jeunes."
+        "text": "Conception de l’interface enseignante de La Constellation de l’Ours, une application web éducative pour les jeunes."
       },
       {
         "years": "2021–auj.",
         "company": "Fieldtrip",
         "role": "Développeur full-stack",
-        "text": "Conception et développement d'outils web internes pour l'agence, maintenance des sites et automatisations."
+        "text": "Conception et développement d’outils web internes pour l’agence, maintenance des sites et automatisations."
       }
     ]
   },
@@ -128,7 +128,7 @@
     "email": "Courriel",
     "github": "GitHub",
     "linkedin": "LinkedIn",
-    "resume": "Télécharger",
+    "resume": "CV",
     "resume_action": "Curriculum vitæ",
     "email_action": "Me joindre"
   },
