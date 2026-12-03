@@ -36,7 +36,7 @@ Ten years across interactive media (UQAM, Simbioz museum installations), real-ti
 
 - Name: John Barry. GitHub handle: Genoux. LinkedIn: jhnbrry.
 - Role label: creative technologist.
-- Voice: plain, specific, short. No hype words.
+- Voice: plain, specific, short. No hype words. Full rules in `COPY.md`.
 
 ## Evidence on Hand
 
