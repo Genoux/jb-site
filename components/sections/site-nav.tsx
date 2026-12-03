@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "
 import { AnimatePresence, motion, MotionConfig } from "motion/react";
 import { useTranslations } from "next-intl";
 import { BrandLogo, ScrambleText } from "@/components/ui";
-import { MD_MEDIA_QUERY, RESUME_PATH, SECTION_IDS } from "@/lib/site";
+import { EXTERNAL_LINK_PROPS, MD_MEDIA_QUERY, RESUME_PATH, SECTION_IDS } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { LocaleSwitch } from "./locale-switch";
 import { MobileMenu } from "./mobile-menu";
@@ -171,7 +171,7 @@ export function SiteNav() {
           <motion.a
             layout
             href={RESUME_PATH}
-            download
+            {...EXTERNAL_LINK_PROPS}
             className={cn(
               itemClassName,
               "justify-center bg-fg font-medium text-bg transition-colors duration-200 ease-out-soft hover:bg-body",
