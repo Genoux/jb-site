@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
-export const cellVariants = cva("relative min-w-0 bg-cell text-fg", {
+export const cellVariants = cva("reveal-cell relative min-w-0 bg-cell text-fg", {
   variants: {
     span: {
       full: "col-span-12",

@@ -35,7 +35,7 @@ export function CategoryTabs({ active, counts, onSelect }: CategoryTabsProps) {
               isActive ? "text-fg" : "text-body hover:text-fg",
             )}
           >
-            {filter === "all" ? t("all") : t(`categories.${filter}`)}
+            <span>{filter === "all" ? t("all") : t(`categories.${filter}`)}</span>
             <span className="tabular-nums text-muted">{counts[filter]}</span>
             {isActive && (
               <motion.span

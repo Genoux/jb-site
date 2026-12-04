@@ -114,10 +114,13 @@
 
 }
 
-/* One load sequence for the hero; --rise-index staggers each piece. */
+/*
+ * One load sequence for the hero; --rise-index staggers each piece. The start clears RiseMask's 0.15em
+ * descender padding too, or the top of every glyph peeks out of the clip as a thin line.
+ */
 @keyframes rise {
   from {
-    translate: 0 105%;
+    translate: 0 calc(100% + 0.2em);
   }
 }
 
@@ -162,6 +165,171 @@
 
     .project-dialog[open] {
       translate: 0 1.5rem;
+    }
+  }
+}
+
+/*
+ * Frame reveal, armed by html[data-motion] (set before paint by the layout script). The page builds as a
+ * wireframe first: GridReveal traces each cell's outline as it enters the viewport, and only once the outline
+ * closes is the cell marked data-revealed and its content faded in inside the finished lines. Bordered pieces
+ * inside a cell (.reveal-outline) and the nav trace the same way.
+ * Lines: frames and rows lose their line-coloured background, so the 1px gaps show whatever GridReveal has
+ * drawn under them. Dialog cells and rows are left alone: they open finished.
+ * Fades use opacity, not filter, so the layered hero composites instead of repainting each frame. Every
+ * animation fills backwards only, so hover transitions and motion's inline styles own the end state.
+ * Unlayered so the hidden state outranks the utilities.
+ */
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* For pieces whose own border must stay solid while they fade: only the fill and text come in. */
+@keyframes reveal-fill {
+  from {
+    background-color: transparent;
+    color: transparent;
+  }
+}
+
+/* The compact nav's shadow and blur, once its lines have closed. */
+@keyframes reveal-depth {
+  from {
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+}
+
+/* Solid CTAs fill across their width instead of fading. */
+@keyframes reveal-wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes reveal-zoom {
+  from {
+    scale: 1.06;
+  }
+}
+
+/* Empty unless the reveal is armed. The frame is isolated, so the rules layer paints above its background. */
+.grid-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  stroke: var(--color-line);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+
+.grid-lines[data-layer="rules"] {
+  z-index: -1;
+}
+
+.grid-lines[data-layer="edge"] {
+  z-index: 40;
+}
+
+.grid-lines[data-layer="nav"] {
+  inset: auto;
+}
+
+/* Drawn by armOutline (trace.ts) over a .reveal-outline element's border box. */
+.outline-lines {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  visibility: visible;
+  shape-rendering: crispEdges;
+}
+
+@layer components {
+  .reveal-outline {
+    position: relative;
+  }
+}
+
+html[data-motion] {
+  .reveal-frame {
+    background-color: var(--color-bg);
+  }
+
+  .reveal-frame .reveal-lines:not(dialog *) {
+    background-color: transparent;
+  }
+
+  .reveal-frame::after {
+    border-color: transparent;
+  }
+
+  .reveal-frame .reveal-cell:not(dialog *, [data-revealed]) {
+    visibility: hidden;
+
+    /* The hero's word-by-word rise waits for its cell instead of running unseen. */
+    .rise-in {
+      animation-play-state: paused;
+    }
+  }
+
+  .reveal-cell[data-revealed] {
+    animation: reveal-in 600ms var(--ease-out-soft) backwards;
+
+    img {
+      animation: reveal-zoom 1400ms var(--ease-out-soft) backwards;
+    }
+  }
+
+  .reveal-cell.reveal-wipe[data-revealed] {
+    animation: reveal-wipe 1000ms var(--ease-out-soft) backwards;
+  }
+
+  /*
+   * The nav sits outside every frame, so NavReveal traces it with its own strokes (see nav-reveal.tsx). Its
+   * depth would show a floating box before any line exists, so the shadow and blur wait for the trace too.
+   */
+  .reveal-nav:not([data-revealed]) {
+    box-shadow: none;
+    backdrop-filter: none;
+
+    &,
+    * {
+      border-color: transparent;
+    }
+  }
+
+  .reveal-nav[data-revealed] {
+    animation: reveal-depth 600ms var(--ease-out-soft) backwards;
+  }
+
+  /* Hidden until NavReveal starts tracing; from then its animations fade the fill and items in. */
+  .reveal-nav:not([data-tracing], [data-revealed]) {
+    background-color: transparent;
+
+    > * {
+      visibility: hidden;
+    }
+  }
+
+  /* A bordered piece inside a cell, traced once its cell is in (armOutline in trace.ts). */
+  .reveal-outline[data-tracing] {
+    visibility: hidden;
+    border-color: transparent;
+  }
+
+  .reveal-outline[data-revealed] {
+    animation: reveal-fill 500ms var(--ease-out-soft) backwards;
+
+    > :not(.outline-lines) {
+      animation: reveal-in 500ms var(--ease-out-soft) backwards;
     }
   }
 }
