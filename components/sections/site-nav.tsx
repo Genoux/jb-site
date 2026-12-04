@@ -8,6 +8,7 @@ import { EXTERNAL_LINK_PROPS, MD_MEDIA_QUERY, RESUME_PATH, SECTION_IDS } from "@
 import { cn } from "@/lib/utils";
 import { LocaleSwitch } from "./locale-switch";
 import { MobileMenu } from "./mobile-menu";
+import { NavReveal } from "./nav-reveal";
 
 const MOBILE_MENU_ID = "mobile-menu";
 
@@ -70,8 +71,15 @@ export function SiteNav() {
   const t = useTranslations("nav");
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const closeMenu = useCallback(() => setIsMenuOpen(false), []);
-  const isCompact = useSyncExternalStore(subscribeToViewport, getIsCompact, () => false);
-  const [isSettled, setIsSettled] = useState(false);
+  // The bar builds in its full shape and only compacts once built, so a reload restoring the scroll part way
+  // through the trace can never shrink the bar under its own lines.
+  const [isBuilt, setIsBuilt] = useState(false);
+  const markBuilt = useCallback(() => setIsBuilt(true), []);
+  const shouldCompact = useSyncExternalStore(subscribeToViewport, getIsCompact, () => false);
+  const isCompact = shouldCompact && isBuilt;
+  // Building the full bar on a scrolled page, the gutter above it would show the page passing behind; covering
+  // it keeps the top-of-page look. The bar itself stays put, since its strokes were measured where it stands.
+  const isGutterCovered = shouldCompact && !isBuilt;
   const navRef = useRef<HTMLElement>(null);
 
   // Centred, the floating bar's text-sized width leaves it on a fraction of a pixel, which blurs the dot mark;
@@ -85,29 +93,24 @@ export function SiteNav() {
     nav.style.translate = `${Math.round(x) - x}px 0`;
   }, []);
 
-  // A reload restores the scroll position on the browser's own schedule, sometimes after load. Until the reader
-  // first scrolls, taps or types, every change is that restoration, so the bar snaps to where the page is instead of
-  // animating out of the full bar the server rendered.
+  // Until built nothing animates, so nothing reports a layout animation's end; snap once the layout has landed.
   useEffect(() => {
-    const inputEvents = ["wheel", "touchstart", "pointerdown", "keydown"] as const;
-    const settle = () => {
-      setIsSettled(true);
-      inputEvents.forEach((type) => window.removeEventListener(type, settle));
-    };
-    inputEvents.forEach((type) => window.addEventListener(type, settle, { passive: true }));
-    return () => inputEvents.forEach((type) => window.removeEventListener(type, settle));
-  }, []);
-  // A snapped change runs no layout animation, so nothing reports its end; snap once its layout has landed.
-  useEffect(() => {
-    if (isSettled) return;
+    if (isBuilt) return;
     const frame = requestAnimationFrame(snapToPixelGrid);
     return () => cancelAnimationFrame(frame);
-  }, [isCompact, isSettled, snapToPixelGrid]);
+  }, [isBuilt, snapToPixelGrid]);
   const bottomRadius = isCompact ? 4 : 0;
 
   return (
-    <MotionConfig reducedMotion="user" transition={isSettled ? layoutTransition : instantTransition}>
+    <MotionConfig reducedMotion="user" transition={isBuilt ? layoutTransition : instantTransition}>
       <header className="pointer-events-none fixed inset-x-0 top-0 z-30 flex justify-center px-2 pt-2 sm:px-4 sm:pt-4 lg:px-6 lg:pt-6">
+        <div
+          aria-hidden="true"
+          className={cn(
+            "absolute inset-x-0 top-0 h-2 bg-bg transition-opacity duration-300 ease-out-soft sm:h-4 lg:h-6",
+            isGutterCovered ? "opacity-100" : "opacity-0",
+          )}
+        />
         <motion.nav
           layout
           onLayoutAnimationStart={() => navRef.current?.style.removeProperty("translate")}
@@ -115,7 +118,7 @@ export function SiteNav() {
           ref={navRef}
           style={{ borderTopLeftRadius: 4, borderTopRightRadius: 4, borderBottomLeftRadius: bottomRadius, borderBottomRightRadius: bottomRadius }}
           className={cn(
-            "pointer-events-auto flex overflow-hidden border border-line transition-colors duration-300 ease-out-soft",
+            "reveal-nav pointer-events-auto flex overflow-hidden border border-line transition-colors duration-300 ease-out-soft",
             isCompact
               ? "h-12 bg-cell/90 shadow-[0_12px_32px_-12px_rgb(0_0_0/0.8)] backdrop-blur-xl"
               : "h-[66px] w-full bg-cell",
@@ -132,7 +135,7 @@ export function SiteNav() {
             )}
           >
             <motion.span layout="position">
-              <BrandLogo isCompact={isCompact} isInstant={!isSettled} />
+              <BrandLogo isCompact={isCompact} isInstant={!isBuilt} />
             </motion.span>
           </motion.a>
 
@@ -174,7 +177,7 @@ export function SiteNav() {
             {...EXTERNAL_LINK_PROPS}
             className={cn(
               itemClassName,
-              "justify-center bg-fg font-medium text-bg transition-colors duration-200 ease-out-soft hover:bg-body",
+              "reveal-wipe justify-center bg-fg font-medium text-bg transition-colors duration-200 ease-out-soft hover:bg-body",
               isCompact ? "px-4" : "flex-[2] px-4",
             )}
           >
@@ -208,6 +211,7 @@ export function SiteNav() {
             />
           </button>
         </motion.nav>
+        <NavReveal navRef={navRef} onBuilt={markBuilt} />
         <MobileMenu id={MOBILE_MENU_ID} isOpen={isMenuOpen} onClose={closeMenu} />
       </header>
     </MotionConfig>

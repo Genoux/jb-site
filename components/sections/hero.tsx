@@ -46,18 +46,16 @@ export function Hero() {
                 </span>
               ))}
             </h1>
-            <RiseMask block index={taglineWords.length + 4}>
-              <div className="grid grid-cols-2 sm:flex">
-                <ButtonLink href="#work" className="min-w-0 sm:min-w-44">
-                  {t("cta_work")}
-                  <ArrowIcon direction="down" className="size-4" />
-                </ButtonLink>
-                <ButtonLink href="#contact" className="-ml-px min-w-0 sm:min-w-44">
-                  {t("cta_contact")}
-                  <ArrowIcon direction="down" className="size-4" />
-                </ButtonLink>
-              </div>
-            </RiseMask>
+            <div className="grid grid-cols-2 sm:flex">
+              <ButtonLink href="#work" className="min-w-0 sm:min-w-44">
+                {t("cta_work")}
+                <ArrowIcon direction="down" className="size-4" />
+              </ButtonLink>
+              <ButtonLink href="#contact" className="-ml-px min-w-0 sm:min-w-44">
+                {t("cta_contact")}
+                <ArrowIcon direction="down" className="size-4" />
+              </ButtonLink>
+            </div>
           </div>
         </div>
       </Cell>

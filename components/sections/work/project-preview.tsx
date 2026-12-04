@@ -56,7 +56,7 @@ export function ProjectPreview({ project }: { project: Project }) {
     <figure
       ref={cardRef}
       className={cn(
-        "sticky top-16 -mt-px flex w-full flex-col self-start border-y border-line bg-cell",
+        "reveal-outline sticky top-16 -mt-px flex w-full flex-col self-start border-y border-line bg-cell",
         isAtCellEnd && "border-b-transparent",
       )}
     >

@@ -30,18 +30,16 @@ export function ProfilePanel({ revealFrom }: { revealFrom: number }) {
                 </RiseMask>
               </dt>
               <dd>
-                <RiseMask block index={revealFrom + 1 + groupIndex}>
-                  <ul className="flex flex-wrap gap-1.5">
-                    {skillGroup.items.map((skill) => (
-                      <li
-                        key={skill}
-                        className="border border-line-strong px-2.5 py-1 text-sm text-fg transition-colors duration-200 ease-out-soft hover:border-fg"
-                      >
-                        {skill}
-                      </li>
-                    ))}
-                  </ul>
-                </RiseMask>
+                <ul className="flex flex-wrap gap-1.5">
+                  {skillGroup.items.map((skill) => (
+                    <li
+                      key={skill}
+                      className="reveal-outline border border-line-strong px-2.5 py-1 text-sm text-fg transition-colors duration-200 ease-out-soft hover:border-fg"
+                    >
+                      {skill}
+                    </li>
+                  ))}
+                </ul>
               </dd>
             </div>
           ))}
