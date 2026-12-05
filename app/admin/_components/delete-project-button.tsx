@@ -30,7 +30,7 @@ export function DeleteProjectButton({ id, title }: { id: string; title: string }
       <Dialog ref={dialog} title={`Delete ${title}`}>
         <div className="flex flex-col gap-2 p-6">
           <h2 className="text-lg">Delete {title}?</h2>
-          <p className="text-sm text-muted">It leaves the site right away, and its uploaded images are deleted. This cannot be undone.</p>
+          <p className="text-sm text-muted">It leaves the site when you publish, along with its images. Until then, Discard brings it back.</p>
         </div>
         <div className="flex justify-end gap-2 border-t border-line px-6 py-4">
           <Button tone="quiet" onClick={() => dialog.current?.close()} disabled={isPending}>

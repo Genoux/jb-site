@@ -1,10 +1,10 @@
 "use server";
 
-import { updateTag } from "next/cache";
+import { refresh } from "next/cache";
 import { z } from "zod";
 import { routing } from "@/i18n/routing";
 import { requireAdmin } from "@/lib/auth/admin";
-import { COPY_SECTIONS, COPY_TAG, DEFAULT_MESSAGES, flattenCopy } from "@/lib/copy";
+import { COPY_SECTIONS, DEFAULT_MESSAGES, flattenCopy } from "@/lib/copy";
 import { sql } from "@/lib/db";
 import { checkCopy, type CopyValues } from "./copy-input";
 
@@ -51,6 +51,6 @@ export async function saveCopySection(section: string, values: CopyValues): Prom
       select * from unnest(${overrides.map((edit) => edit.key)}::text[], ${overrides.map((edit) => edit.locale)}::text[],
                            ${overrides.map((edit) => edit.value)}::text[])`,
   ]);
-  updateTag(COPY_TAG);
+  refresh();
   return { status: "saved" };
 }

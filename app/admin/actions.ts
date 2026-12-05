@@ -1,12 +1,11 @@
 "use server";
 
 import { NeonDbError } from "@neondatabase/serverless";
-import { updateTag } from "next/cache";
+import { refresh } from "next/cache";
 import { after } from "next/server";
 import { z } from "zod";
 import { requireAdmin } from "@/lib/auth/admin";
 import { sql } from "@/lib/db";
-import { PROJECTS_TAG } from "@/lib/load-projects";
 import { deleteUnusedMedia, PROJECT_MEDIA_PREFIX, sweepUnusedMedia } from "@/lib/media";
 import { presignUpload } from "@/lib/storage";
 import { IMAGE_EXTENSIONS, IMAGE_TYPES, newProjectInput, projectInput, type ProjectDraft } from "./project-input";
@@ -40,7 +39,7 @@ export async function createProject(draft: ProjectDraft): Promise<SaveResult> {
     }
     throw error;
   }
-  updateTag(PROJECTS_TAG);
+  refresh();
   after(() => cleanUpMedia([]));
   return { status: "saved", id: project.id };
 }
@@ -63,7 +62,7 @@ export async function updateProject(id: string, draft: ProjectDraft): Promise<Sa
     returning previous.images as "previousImages"`) as { previousImages: string[] }[];
   if (!updated) return { status: "error", message: `No project has the id "${id}"` };
 
-  updateTag(PROJECTS_TAG);
+  refresh();
   after(() => cleanUpMedia(updated.previousImages.filter((image) => !project.images.includes(image))));
   return { status: "saved", id };
 }
@@ -71,7 +70,7 @@ export async function updateProject(id: string, draft: ProjectDraft): Promise<Sa
 export async function deleteProject(id: string) {
   await requireAdmin();
   const [deleted] = (await sql`delete from projects where id = ${id} returning images`) as { images: string[] }[];
-  updateTag(PROJECTS_TAG);
+  refresh();
   after(() => cleanUpMedia(deleted?.images ?? []));
 }
 
@@ -92,7 +91,7 @@ export async function reorderProjects(ids: string[]) {
     update projects set position = ordered.position - 1
     from unnest(${orderedIds}::text[]) with ordinality as ordered(id, position)
     where projects.id = ordered.id`;
-  updateTag(PROJECTS_TAG);
+  refresh();
 }
 
 const imageType = z.enum(IMAGE_TYPES);

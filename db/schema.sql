@@ -30,3 +30,8 @@ create table if not exists site_settings (
   updated_at timestamptz not null default now()
 );
 insert into site_settings default values on conflict do nothing;
+
+-- What the public site shows. The admin edits projects and copy_overrides as drafts; publishing replaces these
+-- with a copy of them. Publish copies with select *, so a column added to a draft table goes here too, in order.
+create table if not exists published_projects (like projects including all);
+create table if not exists published_copy_overrides (like copy_overrides including all);
