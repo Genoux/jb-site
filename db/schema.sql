@@ -35,3 +35,14 @@ insert into site_settings default values on conflict do nothing;
 -- with a copy of them. Publish copies with select *, so a column added to a draft table goes here too, in order.
 create table if not exists published_projects (like projects including all);
 create table if not exists published_copy_overrides (like copy_overrides including all);
+
+create table if not exists profile (
+  id boolean primary key default true check (id),
+  github_url text not null,
+  linkedin_url text not null,
+  email text not null,
+  resume_url text not null,
+  photo_credit text not null,
+  updated_at timestamptz not null default now()
+);
+create table if not exists published_profile (like profile including all);

@@ -42,7 +42,7 @@ Ten years across interactive media (UQAM, Simbioz museum installations), real-ti
 
 - Existing projects with copy and images: Navak Dashboard, ARAM Draft Pick, Lowping, STROF i23, Watershed Wonders (`projects` table, `public/projects/`).
 - Projects to add (from public GitHub READMEs): offhand (local push-to-talk dictation, Linux), squiggle (system-wide grammar underlines, macOS/Hyprland), noted (one-keypress scratchpad, Tauri), overview (monitor for Claude Code / Codex sessions, Tauri), monotub (ESP32 firmware + MQTT server + web dashboard + TUI grow-chamber controller), signal (shared design system for Overview and related apps).
-- CV: `public/johnbarry-cv.pdf`.
+- CV, GitHub, LinkedIn, email and the hero photo credit: the `profile` table, edited in /admin/profile. The CV is served at /cv, which redirects to the uploaded PDF.
 - No testimonials, metrics, employer logos or press beyond the UQAM article and Simbioz portfolio links. Do not fabricate any.
 - Screenshots for the new projects do not exist yet in this repo.
 

@@ -2,7 +2,7 @@ import createMiddleware from "next-intl/middleware";
 import { NextRequest, NextResponse } from "next/server";
 import { routing } from "./i18n/routing";
 import { auth } from "./lib/auth/server";
-import { ADMIN_PATH, ADMIN_ROUTES, MAINTENANCE_PATH } from "./lib/site";
+import { ADMIN_PATH, ADMIN_ROUTES, MAINTENANCE_PATH, RESUME_PATH } from "./lib/site";
 
 const API_PATH = "/api";
 
@@ -18,8 +18,8 @@ const isUnder = (pathname: string, root: string) => pathname === root || pathnam
 export default function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   if (isUnder(pathname, ADMIN_PATH)) return adminMiddleware(request);
-  // The maintenance page sits outside the locale routes, so the intl middleware would 404 it.
-  if (isUnder(pathname, API_PATH) || pathname === MAINTENANCE_PATH) return NextResponse.next();
+  // These sit outside the locale routes, so the intl middleware would 404 them.
+  if (isUnder(pathname, API_PATH) || pathname === MAINTENANCE_PATH || pathname === RESUME_PATH) return NextResponse.next();
   return intlMiddleware(request);
 }
 

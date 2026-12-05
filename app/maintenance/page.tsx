@@ -2,11 +2,13 @@ import { redirect } from "next/navigation";
 import { isMaintenanceOn } from "@/lib/settings";
 import { Cell, GridFrame, GridRow, LatticeSpotlight, LinkCell } from "@/components/grid";
 import { MetaLabel, StatusDot } from "@/components/ui";
-import { EXTERNAL_LINK_PROPS, RESUME_PATH, SOCIAL_LINKS } from "@/lib/site";
+import { loadSiteProfile } from "@/lib/profile";
+import { EXTERNAL_LINK_PROPS, RESUME_PATH } from "@/lib/site";
 
 // Outside the locale routes, so the copy is written in both languages instead of coming from messages.
 export default async function Maintenance() {
   if (!(await isMaintenanceOn())) redirect("/");
+  const { github, linkedin } = await loadSiteProfile();
 
   return (
     <div className="flex min-h-svh flex-col p-2 sm:p-4 lg:p-6">
@@ -27,8 +29,8 @@ export default async function Maintenance() {
           </Cell>
         </GridRow>
         <GridRow>
-          <LinkCell label="GitHub" value={SOCIAL_LINKS.github.handle} logo="github" isPairedOnMobile href={SOCIAL_LINKS.github.href} {...EXTERNAL_LINK_PROPS} />
-          <LinkCell label="LinkedIn" value={SOCIAL_LINKS.linkedin.handle} logo="linkedin" isPairedOnMobile href={SOCIAL_LINKS.linkedin.href} {...EXTERNAL_LINK_PROPS} />
+          <LinkCell label="GitHub" value={github.handle} logo="github" isPairedOnMobile href={github.href} {...EXTERNAL_LINK_PROPS} />
+          <LinkCell label="LinkedIn" value={linkedin.handle} logo="linkedin" isPairedOnMobile href={linkedin.href} {...EXTERNAL_LINK_PROPS} />
           <LinkCell label="CV" value="Curriculum vitæ" href={RESUME_PATH} {...EXTERNAL_LINK_PROPS} />
         </GridRow>
       </GridFrame>
