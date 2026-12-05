@@ -27,7 +27,7 @@ Ten years across interactive media (UQAM, Simbioz museum installations), real-ti
 
 ## Capabilities and Constraints
 
-- Next.js 16 App Router, React 19, Tailwind 4, framer-motion, next-intl. Project content lives in `data/projects.yaml` (bilingual).
+- Next.js 16 App Router, React 19, Tailwind 4, framer-motion, next-intl. Project content lives in Neon Postgres (`projects` table, bilingual, schema in `db/schema.sql`), edited through `/admin`.
 - Each project must state how it was built. Projects where John directed AI agents (offhand, squiggle, noted, overview, and others where it applies) say so plainly; John does not claim Rust or languages he does not write as skills.
 - Transparency is a quiet fact on each project, not a banner or apology.
 - A PS1-style 3D model of John running in the header is a deferred idea; the hero must be able to host it later without a redesign.
@@ -40,7 +40,7 @@ Ten years across interactive media (UQAM, Simbioz museum installations), real-ti
 
 ## Evidence on Hand
 
-- Existing projects with copy and images: Navak Dashboard, ARAM Draft Pick, Lowping, STROF i23, Watershed Wonders (`data/projects.yaml`, `public/projects/`).
+- Existing projects with copy and images: Navak Dashboard, ARAM Draft Pick, Lowping, STROF i23, Watershed Wonders (`projects` table, `public/projects/`).
 - Projects to add (from public GitHub READMEs): offhand (local push-to-talk dictation, Linux), squiggle (system-wide grammar underlines, macOS/Hyprland), noted (one-keypress scratchpad, Tauri), overview (monitor for Claude Code / Codex sessions, Tauri), monotub (ESP32 firmware + MQTT server + web dashboard + TUI grow-chamber controller), signal (shared design system for Overview and related apps).
 - CV: `public/johnbarry-cv.pdf`.
 - No testimonials, metrics, employer logos or press beyond the UQAM article and Simbioz portfolio links. Do not fabricate any.

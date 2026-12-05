@@ -5,5 +5,5 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 # Copy
 
-Any user-facing string (`messages/*.json`, `data/projects.yaml`, hardcoded copy, metadata) follows `COPY.md`. Run its checklist before proposing copy, in both languages.
+Any user-facing string (`messages/*.json`, project content in the database, hardcoded copy, metadata) follows `COPY.md`. Run its checklist before proposing copy, in both languages.
 <!-- END:nextjs-agent-rules -->

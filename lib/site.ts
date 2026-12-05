@@ -12,6 +12,16 @@ export const MD_MEDIA_QUERY = "(width >= 48rem)";
 export const LG_MEDIA_QUERY = "(width >= 64rem)";
 
 export const RESUME_PATH = "/johnbarry-cv.pdf";
+export const ADMIN_PATH = "/admin";
+export const ADMIN_ROUTES = {
+  projects: ADMIN_PATH,
+  projectsPrefix: `${ADMIN_PATH}/projects`,
+  newProject: `${ADMIN_PATH}/projects/new`,
+  project: (id: string) => `${ADMIN_PATH}/projects/${id}`,
+  content: `${ADMIN_PATH}/content`,
+  section: (section: string) => `${ADMIN_PATH}/content/${section}`,
+  signIn: `${ADMIN_PATH}/sign-in`,
+};
 
 export const EXTERNAL_LINK_PROPS = { target: "_blank", rel: "noopener noreferrer" } as const;
 

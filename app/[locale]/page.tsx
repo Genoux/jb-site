@@ -22,7 +22,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
               <Hero />
               <Intro />
             </GridSection>
-            <Work projects={getProjects(locale)} />
+            <Work projects={await getProjects(locale)} />
             <About />
           </main>
         </GridFrame>
