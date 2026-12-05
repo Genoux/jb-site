@@ -10,6 +10,7 @@ import { SignOutButton } from "./sign-in-actions";
 const SECTIONS = [
   { href: ADMIN_ROUTES.projects, label: "Projects", prefix: ADMIN_ROUTES.projectsPrefix },
   { href: ADMIN_ROUTES.content, label: "Content", prefix: ADMIN_ROUTES.content },
+  { href: ADMIN_ROUTES.settings, label: "Settings", prefix: ADMIN_ROUTES.settings },
 ];
 
 type Account = { name: string; email: string; image?: string | null };
@@ -41,12 +42,12 @@ export function TopBar({ account }: { account: Account }) {
         })}
         <span className="flex-1" />
         <a
-          href="/"
+          href={ADMIN_ROUTES.preview}
           target="_blank"
           rel="noreferrer"
           className="hidden items-center border-l border-line px-4 text-sm text-muted transition-colors hover:text-fg sm:flex"
         >
-          View site
+          Preview
         </a>
         <AccountMenu account={account} />
       </nav>

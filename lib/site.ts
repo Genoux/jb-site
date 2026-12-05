@@ -20,8 +20,13 @@ export const ADMIN_ROUTES = {
   project: (id: string) => `${ADMIN_PATH}/projects/${id}`,
   content: `${ADMIN_PATH}/content`,
   section: (section: string) => `${ADMIN_PATH}/content/${section}`,
+  settings: `${ADMIN_PATH}/settings`,
+  preview: `${ADMIN_PATH}/preview`,
   signIn: `${ADMIN_PATH}/sign-in`,
 };
+
+export const MAINTENANCE_PATH = "/maintenance";
+export const EXIT_PREVIEW_PATH = "/api/preview/exit";
 
 export const EXTERNAL_LINK_PROPS = { target: "_blank", rel: "noopener noreferrer" } as const;
 

@@ -2,8 +2,12 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { draftMode } from "next/headers";
+import { PreviewBar } from "@/components/preview-bar";
 import { isLocale, routing } from "@/i18n/routing";
 import { fontVariables } from "@/lib/fonts";
+import { isMaintenanceOn, isSiteHidden } from "@/lib/settings";
+import { MAINTENANCE_PATH } from "@/lib/site";
 import "../globals.css";
 
 export const generateStaticParams = () => routing.locales.map((locale) => ({ locale }));
@@ -24,7 +28,9 @@ const REVEAL_ARM_SCRIPT = `if (!matchMedia("(prefers-reduced-motion: reduce)").m
 export default async function LocaleLayout({ children, params }: LayoutProps<"/[locale]">) {
   const { locale } = await params;
   if (!isLocale(locale)) redirect("/");
+  if (await isSiteHidden()) redirect(MAINTENANCE_PATH);
   setRequestLocale(locale);
+  const { isEnabled: isPreview } = await draftMode();
 
   return (
     <html lang={locale} className={fontVariables} suppressHydrationWarning>
@@ -33,6 +39,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
       </head>
       <body>
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        {isPreview && <PreviewBar isMaintenanceOn={await isMaintenanceOn()} />}
       </body>
     </html>
   );

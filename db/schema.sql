@@ -22,3 +22,11 @@ create table if not exists copy_overrides (
   updated_at timestamptz not null default now(),
   primary key (key, locale)
 );
+
+-- One row of site-wide switches the admin flips without a deploy.
+create table if not exists site_settings (
+  id boolean primary key default true check (id),
+  maintenance boolean not null default true,
+  updated_at timestamptz not null default now()
+);
+insert into site_settings default values on conflict do nothing;
