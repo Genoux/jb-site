@@ -1,4 +1,3 @@
-import { motion } from "motion/react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import type { Project } from "@/lib/projects";
@@ -14,14 +13,7 @@ export function ProjectRow({ project, isPreviewed, onPreview, onOpen }: ProjectR
   const t = useTranslations("work");
 
   return (
-    <motion.li
-      layout="position"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.2 }}
-      className="reveal-outline border-b border-line"
-    >
+    <li className="reveal-outline border-b border-line">
       <button
         type="button"
         onClick={onOpen}
@@ -46,6 +38,6 @@ export function ProjectRow({ project, isPreviewed, onPreview, onOpen }: ProjectR
           <span className="tabular-nums">{project.year}</span>
         </span>
       </button>
-    </motion.li>
+    </li>
   );
 }

@@ -7,6 +7,7 @@ const STAGGER_MS = 90;
 const MAX_STAGGER_MS = 540;
 const CELL_SELECTOR = ".reveal-cell:not(dialog *)";
 const OUTLINE_SELECTOR = ".reveal-outline";
+const TRACE_LAYER_SELECTOR = ".grid-lines, .outline-lines";
 // An ancestor marked data-reveal-hold="true" keeps the frame unbuilt while it is on screen but covered.
 const HOLD_ATTRIBUTE = "data-reveal-hold";
 const OBSERVER_OPTIONS: IntersectionObserverInit = { rootMargin: "0px 0px -6% 0px" };
@@ -110,6 +111,16 @@ export function GridReveal() {
       OBSERVER_OPTIONS,
     );
 
+    // Once a cell's content changes (a list filtered, say) its build is over: pieces still waiting to trace show
+    // finished, or the change itself would read as a reload.
+    const settleOutlines = (cell: Element) =>
+      outlineTraces.forEach((_, outline) => {
+        if (outline.closest(CELL_SELECTOR) !== cell) return;
+        outlineObserver.unobserve(outline);
+        outlineTraces.delete(outline);
+        outline.removeAttribute("data-tracing");
+      });
+
     const armOutlines = (cell: HTMLElement) =>
       cell.querySelectorAll<HTMLElement>(OUTLINE_SELECTOR).forEach((outline) => {
         if (outline.closest(CELL_SELECTOR) !== cell) return;
@@ -175,9 +186,19 @@ export function GridReveal() {
         .filter((element): element is HTMLElement => element instanceof HTMLElement && element.matches(CELL_SELECTOR))
         .forEach(register);
 
+    // The reveal's own strokes going in and out are not page changes.
+    const isTraceStroke = (node: Node) => node instanceof Element && !!node.closest(TRACE_LAYER_SELECTOR);
     const mutationObserver = new MutationObserver((records) => {
-      const pageRecords = records.filter((record) => record.target !== rulesLayer && record.target !== edgeLayer);
+      const pageRecords = records.filter(
+        (record) =>
+          !isTraceStroke(record.target) &&
+          ![...record.addedNodes, ...record.removedNodes].every(isTraceStroke),
+      );
       if (pageRecords.length === 0) return;
+      pageRecords.forEach((record) => {
+        const cell = (record.target as Element).closest?.(CELL_SELECTOR);
+        if (cell?.hasAttribute("data-revealed")) settleOutlines(cell);
+      });
       pageRecords.forEach((record) => record.addedNodes.forEach((node) => node instanceof Element && registerWithin(node)));
       scheduleLayout();
     });
