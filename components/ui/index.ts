@@ -7,6 +7,5 @@ export { MetaLabel } from "./meta-label";
 export { ParallaxLayer } from "./parallax-layer";
 export { RiseMask } from "./rise-mask";
 export { ScrambleText } from "./scramble-text";
-export { ScrollReveal } from "./scroll-reveal";
 export { ScrollShape } from "./scroll-shape";
 export { StatusDot } from "./status-dot";

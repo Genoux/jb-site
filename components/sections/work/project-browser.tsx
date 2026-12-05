@@ -4,7 +4,7 @@ import { useState } from "react";
 import { MotionConfig } from "motion/react";
 import { useTranslations } from "next-intl";
 import { Cell, GridRow } from "@/components/grid";
-import { ArrowIcon, AsciiLogo, MetaLabel, ScrollReveal } from "@/components/ui";
+import { ArrowIcon, AsciiLogo, MetaLabel } from "@/components/ui";
 import { countByCategory, type Project } from "@/lib/projects";
 import { SOCIAL_LINKS } from "@/lib/site";
 import { displayUrl } from "@/lib/utils";
@@ -51,10 +51,10 @@ export function ProjectBrowser({ projects }: { projects: Project[] }) {
             <AsciiLogo name="github" />
             <MetaLabel className="relative">{tContact("github")}</MetaLabel>
             <span className="relative flex items-end justify-between gap-6">
-              <ScrollReveal className="flex flex-col gap-1">
+              <span className="flex flex-col gap-1">
                 <span className="font-pixel text-2xl group-hover:[--pixel-shape:20] md:text-[1.75rem]">{t("more_title")}</span>
                 <span className="text-sm text-body">{displayUrl(SOCIAL_LINKS.github.href)}</span>
-              </ScrollReveal>
+              </span>
               <ArrowIcon />
             </span>
           </a>
