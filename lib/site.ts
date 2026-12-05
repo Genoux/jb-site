@@ -32,6 +32,6 @@ const EMAIL_PARTS = ["john.olivierb", "@", "gmail.com"] as const;
 
 export const getEmailAddress = () => EMAIL_PARTS.join("");
 
-// Neon Object Storage bucket (public read) that admin uploads go to; the endpoint comes from the Neon integration.
+// Neon Object Storage bucket (public read) that admin uploads go to.
 const MEDIA_BUCKET = "media";
 export const mediaBucketUrl = (storageEndpoint: string) => `${storageEndpoint}/${MEDIA_BUCKET}`;
