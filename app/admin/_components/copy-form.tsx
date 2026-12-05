@@ -44,7 +44,7 @@ export function CopyForm({ section, fields }: { section: string; fields: CopyFie
       }
       setServerErrors({});
       setSavedValues(values);
-      showToast("Saved. The site shows the new copy.");
+      showToast("Saved. Publish to put it on the site.");
       router.refresh();
     });
 

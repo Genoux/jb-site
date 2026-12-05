@@ -1,5 +1,6 @@
 import "server-only";
 import { unstable_cache } from "next/cache";
+import { draftMode } from "next/headers";
 import { mapLocales, routing, type Locale } from "@/i18n/routing";
 import { sql } from "@/lib/db";
 import en from "@/messages/en.json";
@@ -39,7 +40,10 @@ export const flattenCopy = (node: unknown, path: string): CopyString[] => {
 
 const getCopyOverrides = async () => (await sql`select key, locale, value from copy_overrides`) as CopyOverride[];
 
-const getCachedCopyOverrides = unstable_cache(getCopyOverrides, [COPY_TAG], { tags: [COPY_TAG] });
+const getPublishedCopyOverrides = async () =>
+  (await sql`select key, locale, value from published_copy_overrides`) as CopyOverride[];
+
+const getCachedPublishedOverrides = unstable_cache(getPublishedCopyOverrides, [COPY_TAG], { tags: [COPY_TAG] });
 
 /**
  * An override only replaces a string that still exists in the JSON, so renaming or removing a key in code
@@ -54,7 +58,8 @@ const replaceString = (messages: MessageBranch, key: string, value: string) => {
 
 export async function loadMessages(locale: Locale): Promise<Messages> {
   const messages = structuredClone(DEFAULT_MESSAGES[locale]);
-  (await getCachedCopyOverrides())
+  const overrides = (await draftMode()).isEnabled ? await getCopyOverrides() : await getCachedPublishedOverrides();
+  overrides
     .filter((override) => override.locale === locale)
     .forEach((override) => replaceString(messages, override.key, override.value));
   return messages;

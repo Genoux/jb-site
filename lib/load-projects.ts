@@ -1,5 +1,6 @@
 import "server-only";
 import { unstable_cache } from "next/cache";
+import { draftMode } from "next/headers";
 import type { Locale } from "@/i18n/routing";
 import { sql } from "./db";
 import type { Project, ProjectRecord } from "./projects";
@@ -16,7 +17,10 @@ export const getProjectRecord = async (id: string) => {
   return record ?? null;
 };
 
-const getCachedProjectRecords = unstable_cache(getProjectRecords, [PROJECTS_TAG], { tags: [PROJECTS_TAG] });
+const getPublishedProjectRecords = async () =>
+  (await sql`select ${RECORD_COLUMNS} from published_projects order by position`) as ProjectRecord[];
+
+const getCachedPublishedRecords = unstable_cache(getPublishedProjectRecords, [PROJECTS_TAG], { tags: [PROJECTS_TAG] });
 
 const toParagraphs = (text: string) =>
   text
@@ -39,5 +43,6 @@ const localizeProject = (record: ProjectRecord, locale: Locale): Project => ({
 });
 
 export async function getProjects(locale: Locale): Promise<Project[]> {
-  return (await getCachedProjectRecords()).map((record) => localizeProject(record, locale));
+  const records = (await draftMode()).isEnabled ? await getProjectRecords() : await getCachedPublishedRecords();
+  return records.map((record) => localizeProject(record, locale));
 }

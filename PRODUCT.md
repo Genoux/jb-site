@@ -27,7 +27,7 @@ Ten years across interactive media (UQAM, Simbioz museum installations), real-ti
 
 ## Capabilities and Constraints
 
-- Next.js 16 App Router, React 19, Tailwind 4, framer-motion, next-intl. Project content lives in Neon Postgres (`projects` table, bilingual, schema in `db/schema.sql`), edited through `/admin`.
+- Next.js 16 App Router, React 19, Tailwind 4, framer-motion, next-intl. Project content lives in Neon Postgres (`projects` table, bilingual, schema in `db/schema.sql`), edited through `/admin`. Admin saves are drafts (`projects`, `copy_overrides`); the site reads `published_*`, which Publish replaces in one transaction. Draft mode (/admin/preview) shows the drafts.
 - Each project must state how it was built. Projects where John directed AI agents (offhand, squiggle, noted, overview, and others where it applies) say so plainly; John does not claim Rust or languages he does not write as skills.
 - Transparency is a quiet fact on each project, not a banner or apology.
 - A PS1-style 3D model of John running in the header is a deferred idea; the hero must be able to host it later without a redesign.
