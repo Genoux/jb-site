@@ -1,26 +1,22 @@
-import fs from "fs";
-import path from "path";
-import yaml from "js-yaml";
+import "server-only";
+import { unstable_cache } from "next/cache";
 import type { Locale } from "@/i18n/routing";
-import type { Project, ProjectCategory } from "./projects";
+import { sql } from "./db";
+import type { Project, ProjectRecord } from "./projects";
 
-type LocalizedText = Record<Locale, string>;
+export const PROJECTS_TAG = "projects";
 
-type ProjectSource = {
-  id: string;
-  year: number;
-  category: ProjectCategory;
-  stack: string[];
-  built_with_agents?: boolean;
-  title: LocalizedText;
-  description: LocalizedText;
-  detail: LocalizedText;
-  url?: string;
-  github?: string;
-  images: string[];
+const RECORD_COLUMNS = sql`id, year, category, stack, built_with_agents as "builtWithAgents", title, description, detail, url, github, images`;
+
+export const getProjectRecords = async () =>
+  (await sql`select ${RECORD_COLUMNS} from projects order by position`) as ProjectRecord[];
+
+export const getProjectRecord = async (id: string) => {
+  const [record] = (await sql`select ${RECORD_COLUMNS} from projects where id = ${id}`) as ProjectRecord[];
+  return record ?? null;
 };
 
-const PROJECTS_FILE = path.join(process.cwd(), "data", "projects.yaml");
+const getCachedProjectRecords = unstable_cache(getProjectRecords, [PROJECTS_TAG], { tags: [PROJECTS_TAG] });
 
 const toParagraphs = (text: string) =>
   text
@@ -28,21 +24,20 @@ const toParagraphs = (text: string) =>
     .split(/\n\s*\n/)
     .map((paragraph) => paragraph.replace(/\s*\n\s*/g, " "));
 
-const localizeProject = (source: ProjectSource, locale: Locale): Project => ({
-  id: source.id,
-  year: source.year,
-  category: source.category,
-  stack: source.stack,
-  builtWithAgents: source.built_with_agents ?? false,
-  title: source.title[locale],
-  description: source.description[locale],
-  paragraphs: toParagraphs(source.detail[locale]),
-  url: source.url,
-  github: source.github,
-  images: source.images,
+const localizeProject = (record: ProjectRecord, locale: Locale): Project => ({
+  id: record.id,
+  year: record.year,
+  category: record.category,
+  stack: record.stack,
+  builtWithAgents: record.builtWithAgents,
+  title: record.title[locale],
+  description: record.description[locale],
+  paragraphs: toParagraphs(record.detail[locale]),
+  url: record.url ?? undefined,
+  github: record.github ?? undefined,
+  images: record.images,
 });
 
-export function getProjects(locale: Locale): Project[] {
-  const sources = yaml.load(fs.readFileSync(PROJECTS_FILE, "utf8")) as ProjectSource[];
-  return sources.map((source) => localizeProject(source, locale));
+export async function getProjects(locale: Locale): Promise<Project[]> {
+  return (await getCachedProjectRecords()).map((record) => localizeProject(record, locale));
 }
