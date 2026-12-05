@@ -4,15 +4,17 @@ import { mediaBucketUrl } from "@/lib/site";
 
 const UPLOAD_EXPIRY_SECONDS = 300;
 
+// Not the AWS_* names: the Vercel Neon integration owns those and sets them to "unavailable"
+// (https://neon.com/docs/guides/vercel-manual#add-object-storage-variables).
 const storage = new AwsClient({
-  accessKeyId: process.env.AWS_ACCESS_KEY_ID!,
-  secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY!,
-  region: process.env.AWS_REGION!,
+  accessKeyId: process.env.STORAGE_ACCESS_KEY_ID!,
+  secretAccessKey: process.env.STORAGE_SECRET_ACCESS_KEY!,
+  region: process.env.STORAGE_REGION!,
   service: "s3",
 });
 
 // The bucket is public-read, so this is also the public URL of every object in it.
-const BUCKET_URL = mediaBucketUrl(process.env.AWS_ENDPOINT_URL_S3!);
+const BUCKET_URL = mediaBucketUrl(process.env.STORAGE_ENDPOINT!);
 
 const isStoredMedia = (url: string) => url.startsWith(`${BUCKET_URL}/`);
 
