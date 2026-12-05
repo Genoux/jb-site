@@ -1,9 +1,13 @@
+import { redirect } from "next/navigation";
+import { isMaintenanceOn } from "@/lib/settings";
 import { Cell, GridFrame, GridRow, LatticeSpotlight, LinkCell } from "@/components/grid";
 import { MetaLabel, StatusDot } from "@/components/ui";
 import { EXTERNAL_LINK_PROPS, RESUME_PATH, SOCIAL_LINKS } from "@/lib/site";
 
 // Outside the locale routes, so the copy is written in both languages instead of coming from messages.
-export default function Maintenance() {
+export default async function Maintenance() {
+  if (!(await isMaintenanceOn())) redirect("/");
+
   return (
     <div className="flex min-h-svh flex-col p-2 sm:p-4 lg:p-6">
       <LatticeSpotlight />

@@ -22,7 +22,7 @@ Ten years across interactive media (UQAM, Simbioz museum installations), real-ti
 
 - Visitors usually land on the home page; project detail is opened on demand.
 - Bilingual: English and French (next-intl, `messages/en.json`, `messages/fr.json`).
-- A maintenance mode rewrites every route to `/maintenance` when `MAINTENANCE_MODE=true` (`proxy.ts`). The site is currently in maintenance.
+- A maintenance switch in /admin/settings (`site_settings.maintenance`) sends every public route to `/maintenance`. The admin bypasses it through draft mode (/admin/preview). The site is currently in maintenance.
 - Deployed on Vercel.
 
 ## Capabilities and Constraints
