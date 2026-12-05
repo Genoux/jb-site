@@ -4,8 +4,8 @@ import { mediaBucketUrl } from "./lib/site";
 
 const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
 
-const STORAGE_ENDPOINT = process.env.AWS_ENDPOINT_URL_S3;
-if (!STORAGE_ENDPOINT) throw new Error("AWS_ENDPOINT_URL_S3 is not set: next/image has to allow the media bucket.");
+const STORAGE_ENDPOINT = process.env.STORAGE_ENDPOINT;
+if (!STORAGE_ENDPOINT) throw new Error("STORAGE_ENDPOINT is not set: next/image has to allow the media bucket.");
 
 const nextConfig: NextConfig = {
   images: {
