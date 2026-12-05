@@ -10,6 +10,7 @@ import { SignOutButton } from "./sign-in-actions";
 const SECTIONS = [
   { href: ADMIN_ROUTES.projects, label: "Projects", prefix: ADMIN_ROUTES.projectsPrefix },
   { href: ADMIN_ROUTES.content, label: "Content", prefix: ADMIN_ROUTES.content },
+  { href: ADMIN_ROUTES.profile, label: "Profile", prefix: ADMIN_ROUTES.profile },
   { href: ADMIN_ROUTES.settings, label: "Settings", prefix: ADMIN_ROUTES.settings },
 ];
 
