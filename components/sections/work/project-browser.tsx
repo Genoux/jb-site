@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, MotionConfig } from "motion/react";
+import { MotionConfig } from "motion/react";
 import { useTranslations } from "next-intl";
 import { Cell, GridRow } from "@/components/grid";
 import { ArrowIcon, AsciiLogo, MetaLabel, ScrollReveal } from "@/components/ui";
@@ -32,17 +32,15 @@ export function ProjectBrowser({ projects }: { projects: Project[] }) {
       <GridRow>
         <Cell className="flex flex-col lg:col-span-7">
           <ol>
-            <AnimatePresence initial={false} mode="popLayout">
-              {visibleProjects.map((project) => (
-                <ProjectRow
-                  key={project.id}
-                  project={project}
-                  isPreviewed={project.id === previewedProject.id}
-                  onPreview={() => setPreviewedId(project.id)}
-                  onOpen={() => setOpenProjectId(project.id)}
-                />
-              ))}
-            </AnimatePresence>
+            {visibleProjects.map((project) => (
+              <ProjectRow
+                key={project.id}
+                project={project}
+                isPreviewed={project.id === previewedProject.id}
+                onPreview={() => setPreviewedId(project.id)}
+                onOpen={() => setOpenProjectId(project.id)}
+              />
+            ))}
           </ol>
           <a
             href={SOCIAL_LINKS.github.href}
