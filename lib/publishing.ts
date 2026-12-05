@@ -6,7 +6,8 @@ export async function hasUnpublishedChanges() {
     select exists (select * from projects except select * from published_projects)
         or exists (select * from published_projects except select * from projects)
         or exists (select * from copy_overrides except select * from published_copy_overrides)
-        or exists (select * from published_copy_overrides except select * from copy_overrides) as changed`) as {
+        or exists (select * from published_copy_overrides except select * from copy_overrides)
+        or exists (select * from profile except select * from published_profile) as changed`) as {
     changed: boolean;
   }[];
   return changed;

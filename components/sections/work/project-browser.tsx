@@ -6,14 +6,13 @@ import { useTranslations } from "next-intl";
 import { Cell, GridRow } from "@/components/grid";
 import { ArrowIcon, AsciiLogo, MetaLabel } from "@/components/ui";
 import { countByCategory, type Project } from "@/lib/projects";
-import { SOCIAL_LINKS } from "@/lib/site";
 import { displayUrl } from "@/lib/utils";
 import { CategoryTabs, type CategoryFilter } from "./category-tabs";
 import { ProjectDialog } from "./project-dialog";
 import { ProjectPreview } from "./project-preview";
 import { ProjectRow } from "./project-row";
 
-export function ProjectBrowser({ projects }: { projects: Project[] }) {
+export function ProjectBrowser({ projects, githubUrl }: { projects: Project[]; githubUrl: string }) {
   const t = useTranslations("work");
   const tContact = useTranslations("contact");
   const [filter, setFilter] = useState<CategoryFilter>("all");
@@ -43,7 +42,7 @@ export function ProjectBrowser({ projects }: { projects: Project[] }) {
             ))}
           </ol>
           <a
-            href={SOCIAL_LINKS.github.href}
+            href={githubUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="group relative flex min-h-56 flex-1 flex-col justify-between gap-10 overflow-hidden px-5 py-6 transition-colors duration-200 ease-out-soft hover:bg-cell-raised md:px-8 md:py-8"
@@ -53,7 +52,7 @@ export function ProjectBrowser({ projects }: { projects: Project[] }) {
             <span className="relative flex items-end justify-between gap-6">
               <span className="flex flex-col gap-1">
                 <span className="font-pixel text-2xl group-hover:[--pixel-shape:20] md:text-[1.75rem]">{t("more_title")}</span>
-                <span className="text-sm text-body">{displayUrl(SOCIAL_LINKS.github.href)}</span>
+                <span className="text-sm text-body">{displayUrl(githubUrl)}</span>
               </span>
               <ArrowIcon />
             </span>

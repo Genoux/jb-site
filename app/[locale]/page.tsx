@@ -5,11 +5,13 @@ import { BottomBlur } from "@/components/ui";
 import { About, Hero, Intro, SiteFooter, SiteNav, Work } from "@/components/sections";
 import { isLocale } from "@/i18n/routing";
 import { getProjects } from "@/lib/load-projects";
+import { loadSiteProfile } from "@/lib/profile";
 
 export default async function Home({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
   if (!isLocale(locale)) redirect("/");
   setRequestLocale(locale);
+  const [projects, profile] = await Promise.all([getProjects(locale), loadSiteProfile()]);
 
   return (
     <>
@@ -22,13 +24,13 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
               <Hero />
               <Intro />
             </GridSection>
-            <Work projects={await getProjects(locale)} />
+            <Work projects={projects} githubUrl={profile.github.href} />
             <About />
           </main>
         </GridFrame>
         <span id="contact" />
       </div>
-      <SiteFooter />
+      <SiteFooter profile={profile} />
       <BottomBlur />
       <LatticeSpotlight />
     </>
