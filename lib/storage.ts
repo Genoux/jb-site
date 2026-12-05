@@ -1,17 +1,18 @@
 import "server-only";
 import { AwsClient } from "aws4fetch";
+import { mediaBucketUrl } from "@/lib/site";
 
 const UPLOAD_EXPIRY_SECONDS = 300;
 
 const storage = new AwsClient({
-  accessKeyId: process.env.STORAGE_ACCESS_KEY_ID!,
-  secretAccessKey: process.env.STORAGE_SECRET_ACCESS_KEY!,
-  region: process.env.STORAGE_REGION!,
+  accessKeyId: process.env.AWS_ACCESS_KEY_ID!,
+  secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY!,
+  region: process.env.AWS_REGION!,
   service: "s3",
 });
 
 // The bucket is public-read, so this is also the public URL of every object in it.
-const BUCKET_URL = process.env.STORAGE_BUCKET_URL!;
+const BUCKET_URL = mediaBucketUrl(process.env.AWS_ENDPOINT_URL_S3!);
 
 const isStoredMedia = (url: string) => url.startsWith(`${BUCKET_URL}/`);
 
